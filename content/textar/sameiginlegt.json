@@ -202,5 +202,9 @@
   "eda-sendu-post": {
     "is": "Eða sendu póst:",
     "en": "Or email:"
+  },
+  "cta-farsimi": {
+    "is": "Segðu mér frá verkinu",
+    "en": "Tell me about the job"
   }
 }

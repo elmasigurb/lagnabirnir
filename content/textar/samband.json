@@ -1,0 +1,30 @@
+{
+  "samband-sidutitill": {
+    "is": "Hafa samband – LagnaBirnir pípulagnir",
+    "en": "Contact – LagnaBirnir plumbing"
+  },
+  "samband-lysing-leitarvelar": {
+    "is": "Sendu fyrirspurn um pípulagnir, viðgerðir eða verðmat. Ég svara sjálfur, yfirleitt samdægurs.",
+    "en": "Send an enquiry about plumbing, repairs or a quote. I reply personally, usually the same day."
+  },
+  "samband-fyrirsogn": {
+    "is": "Segðu mér\nfrá verkinu.",
+    "en": "Tell me\nabout the job."
+  },
+  "samband-inngangur": {
+    "is": "Fylltu út formið og ég hef samband til að ræða framhaldið. Mynd af vandanum hjálpar mér að meta verkið.",
+    "en": "Fill in the form and I'll get back to you to discuss next steps. A photo of the problem helps me assess the job."
+  },
+  "samband-beint": {
+    "is": "Beint samband",
+    "en": "Direct contact"
+  },
+  "samband-hringja-fyrirsogn": {
+    "is": "Viltu frekar\nhringja?",
+    "en": "Rather\ncall?"
+  },
+  "samband-hringja-texti": {
+    "is": "Þú getur líka hringt beint eða sent mér póst. Ef ég næ ekki að svara hringi ég til baka.",
+    "en": "You can also call me directly or send an email. If I can't answer, I'll call you back."
+  }
+}

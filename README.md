@@ -6,6 +6,7 @@ HTML og CSS eru grunnurinn. TypeScript sér um virknina ofan á.
 index.html        forsíða
 thjonusta.html    þjónustusíða
 verk.html         myndasafn af verkum (síur + ljósakassi)
+samband.html      fyrirspurnarform á sér síðu (?thjonusta=… velur þjónustu fyrirfram)
 css/styles.css    allir stílar (litir og letur efst sem CSS-breytur)
 src/translations.ts  ensk þýðing á skilaboðum úr TypeScript
 content/          allt efni síðunnar (sjá „Vefumsjón“)
@@ -37,6 +38,7 @@ Texti, verkin og stillingar eru ekki lengur skrifuð beint í HTML heldur geymd 
 content/textar/forsida.json       texti á forsíðu (íslenska + enska)
 content/textar/thjonusta.json     texti á þjónustusíðu
 content/textar/verk.json          texti á verkasíðu
+content/textar/samband.json       texti á Hafa samband-síðunni
 content/textar/sameiginlegt.json  haus, fótur, form og það sem er á fleiri en einni síðu
 content/verk.json                 myndirnar af verkunum
 content/stillingar.json           símanúmer, netfang, mynd af Birni

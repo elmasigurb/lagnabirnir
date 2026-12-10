@@ -545,11 +545,65 @@ content:
           - { name: is, label: Íslenska, type: string }
           - { name: en, label: Enska, type: string }
 
+  - name: textar-samband
+    label: "Texti – Hafa samband"
+    type: file
+    path: content/textar/samband.json
+    fields:
+      - name: samband-sidutitill
+        label: "Hafa samband – LagnaBirnir pípulagnir"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: samband-lysing-leitarvelar
+        label: "Sendu fyrirspurn um pípulagnir, viðgerðir eða verðmat. Ég svara sjálfur, yfirleitt samdægurs."
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: text }
+          - { name: en, label: Enska, type: text }
+      - name: samband-fyrirsogn
+        label: "Segðu mér / frá verkinu."
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: text }
+          - { name: en, label: Enska, type: text }
+      - name: samband-inngangur
+        label: "Fylltu út formið og ég hef samband til að ræða framhaldið. Mynd af vandanum hjálpar mér að meta verkið."
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: text }
+          - { name: en, label: Enska, type: text }
+      - name: samband-beint
+        label: "Beint samband"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: samband-hringja-fyrirsogn
+        label: "Viltu frekar / hringja?"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: text }
+          - { name: en, label: Enska, type: text }
+      - name: samband-hringja-texti
+        label: "Þú getur líka hringt beint eða sent mér póst. Ef ég næ ekki að svara hringi ég til baka."
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: text }
+          - { name: en, label: Enska, type: text }
+
   - name: textar-sameiginlegt
     label: "Texti – Sameiginlegt (haus, fótur, form)"
     type: file
     path: content/textar/sameiginlegt.json
     fields:
+      - name: cta-farsimi
+        label: "Takki efst í síma (Segðu mér frá verkinu)"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
       - name: fara-beint-i-efni
         label: "Fara beint í efni"
         type: object

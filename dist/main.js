@@ -6,7 +6,7 @@
 const $ = (selector, root = document) => root.querySelector(selector);
 const LANG_KEY = "lang";
 let currentLang = "is";
-const TEXT_FILES = ["sameiginlegt", "forsida", "thjonusta", "verk"];
+const TEXT_FILES = ["sameiginlegt", "forsida", "thjonusta", "verk", "samband"];
 const CATEGORY_NAMES = {
     leki: "Leki og viðgerðir",
     blondunartaeki: "Blöndunartæki og salerni",
@@ -240,6 +240,10 @@ function initHeaderShadow() {
 function initServiceLinks() {
     const message = $("#message");
     const select = $("#service");
+    // samband.html?thjonusta=Ofnar og hitakerfi  → velur þjónustuna í forminu
+    const preset = new URLSearchParams(location.search).get("thjonusta");
+    if (preset && select && Array.from(select.options).some((o) => o.value === preset))
+        select.value = preset;
     document.querySelectorAll("[data-service]").forEach((link) => {
         link.addEventListener("click", () => {
             const service = link.dataset.service;
