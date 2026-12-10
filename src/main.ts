@@ -13,6 +13,7 @@ interface ContactPayload {
   service: string;
   message: string;
   photos: File[];
+  botField: string; // ruslpóstgildra – á alltaf að vera tóm hjá fólki
 }
 
 type Validator = (value: string) => string | null;
@@ -491,6 +492,7 @@ function readPayload(form: HTMLFormElement, photos: File[]): ContactPayload {
     service: get("service"),
     message: get("message"),
     photos,
+    botField: get("bot-field"),
   };
 }
 
@@ -537,6 +539,7 @@ async function buildFormData(payload: ContactPayload): Promise<FormData> {
   body.append("email", payload.email);
   body.append("service", payload.service);
   body.append("message", payload.message);
+  body.append("bot-field", payload.botField); // Netlify vill fá gildruna með í sendingunni
 
   let photos = await Promise.all(payload.photos.map((f) => shrinkImage(f)));
   let total = photos.reduce((sum, f) => sum + f.size, 0);

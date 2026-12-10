@@ -12,18 +12,20 @@ content:
     path: content/verk.json
     list: true
     fields:
-      - { name: mynd, label: Mynd, type: image, required: true }
+      - name: mynd
+        label: Mynd
+        type: image
+        description: Verkið birtist bara á síðunni ef það er mynd og titill á íslensku.
       - name: flokkur
         label: Flokkur
         type: select
-        required: true
         options:
           values:
             - { value: leki, label: "Leki og viðgerðir" }
             - { value: blondunartaeki, label: "Blöndunartæki og salerni" }
             - { value: ofnar, label: "Ofnar og hitakerfi" }
             - { value: eldhus-bad, label: "Eldhús og baðherbergi" }
-      - { name: titill_is, label: Titill (íslenska), type: string, required: true }
+      - { name: titill_is, label: Titill (íslenska), type: string }
       - { name: titill_en, label: Titill (enska), type: string }
       - { name: lysing_is, label: Lýsing (íslenska), type: string }
       - { name: lysing_en, label: Lýsing (enska), type: string }
@@ -37,7 +39,7 @@ content:
     type: file
     path: content/stillingar.json
     fields:
-      - { name: simi, label: Símanúmer, type: string, required: true }
+      - { name: simi, label: Símanúmer, type: string }
       - name: netfang
         label: Netfang
         type: string

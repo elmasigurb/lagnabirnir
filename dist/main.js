@@ -415,6 +415,7 @@ function readPayload(form, photos) {
         service: get("service"),
         message: get("message"),
         photos,
+        botField: get("bot-field"),
     };
 }
 // ---------- Sending (Netlify Forms) ----------
@@ -459,6 +460,7 @@ async function buildFormData(payload) {
     body.append("email", payload.email);
     body.append("service", payload.service);
     body.append("message", payload.message);
+    body.append("bot-field", payload.botField); // Netlify vill fá gildruna með í sendingunni
     let photos = await Promise.all(payload.photos.map((f) => shrinkImage(f)));
     let total = photos.reduce((sum, f) => sum + f.size, 0);
     if (total > MAX_REQUEST_BYTES) {
