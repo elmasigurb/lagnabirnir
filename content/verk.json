@@ -1,6 +1,6 @@
 [
   {
-    "mynd": "/img/verk/verk-01.svg",
+    "mynd": "/img/verk/IMG_2228.png",
     "flokkur": "eldhus-bad",
     "titill_is": "Nýtt baðherbergi",
     "titill_en": "New bathroom",
@@ -52,5 +52,11 @@
     "lysing_is": "Viðhald og stilling",
     "lysing_en": "Maintenance and balancing",
     "a_forsidu": false
+  },
+  {
+    "mynd": "/img/verk/IMG_6998.jpeg",
+    "flokkur": "ofnar",
+    "titill_is": "Ofnaskipti í stofu",
+    "a_forsidu": true
   }
 ]
