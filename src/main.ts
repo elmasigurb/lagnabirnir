@@ -454,7 +454,10 @@ function getInput(form: HTMLFormElement, name: FieldName): HTMLInputElement | HT
 }
 
 function showError(form: HTMLFormElement, name: ErrorTarget, error: string | null): void {
-  const input = form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement | null;
+  const input = (form.elements.namedItem(name) ?? form.querySelector(`#${name}`)) as
+    | HTMLInputElement
+    | HTMLTextAreaElement
+    | null;
   if (!input) return;
   const field = input.closest(".field");
   const errorEl = $<HTMLParagraphElement>(`[data-error-for="${name}"]`, form);
@@ -491,24 +494,71 @@ function readPayload(form: HTMLFormElement, photos: File[]): ContactPayload {
   };
 }
 
-/**
- * Sendir fyrirspurnina. Hér þarf að tengja við raunverulega þjónustu,
- * t.d. Formspree, Netlify Forms eða eigin bakenda. Settu slóðina í FORM_ENDPOINT.
- */
-const FORM_ENDPOINT = ""; // t.d. "https://formspree.io/f/xxxxxxx"
+// ---------- Sending (Netlify Forms) ----------
+// Formið heitir "fyrirspurn" í HTML (data-netlify="true"). Netlify tekur við því og
+// sendir tilkynningu í tölvupósti (stillt í Netlify: Project configuration → Notifications).
+// Netlify leyfir eina skrá í hverjum reit og mest 8 MB í hverri sendingu, svo myndirnar
+// eru minnkaðar í vafranum og sendar sem mynd1–mynd5.
+
+const FORM_NAME = "fyrirspurn";
+const MAX_REQUEST_BYTES = 7.5 * 1024 * 1024; // smá borð undir 8 MB hámarki Netlify
+const IMAGE_MAX_SIDE = 1600;
+
+/** Á eigin tölvu (Live Server) er ekkert Netlify til að taka við, svo þá er bara prófað. */
+function isLocalPreview(): boolean {
+  return location.protocol === "file:" || ["localhost", "127.0.0.1", ""].includes(location.hostname);
+}
+
+/** Minnkar mynd í mest 1600 px á lengri hliðina og vistar sem JPEG. */
+async function shrinkImage(file: File, quality = 0.82): Promise<File> {
+  if (!file.type.startsWith("image/") || file.type === "image/gif") return file;
+  try {
+    const bitmap = await createImageBitmap(file);
+    const scale = Math.min(1, IMAGE_MAX_SIDE / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(bitmap.width * scale);
+    canvas.height = Math.round(bitmap.height * scale);
+    canvas.getContext("2d")?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close();
+    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/jpeg", quality));
+    if (!blob || blob.size >= file.size) return file;
+    const name = file.name.replace(/\.[^.]+$/, "") + ".jpg";
+    return new File([blob], name, { type: "image/jpeg" });
+  } catch {
+    return file; // t.d. HEIC sem vafrinn getur ekki lesið – sendum upprunalegu skrána
+  }
+}
+
+async function buildFormData(payload: ContactPayload): Promise<FormData> {
+  const body = new FormData();
+  body.append("form-name", FORM_NAME);
+  body.append("name", payload.name);
+  body.append("phone", payload.phone);
+  body.append("email", payload.email);
+  body.append("service", payload.service);
+  body.append("message", payload.message);
+
+  let photos = await Promise.all(payload.photos.map((f) => shrinkImage(f)));
+  let total = photos.reduce((sum, f) => sum + f.size, 0);
+  if (total > MAX_REQUEST_BYTES) {
+    photos = await Promise.all(payload.photos.map((f) => shrinkImage(f, 0.6)));
+    total = photos.reduce((sum, f) => sum + f.size, 0);
+  }
+  if (total > MAX_REQUEST_BYTES) throw new Error("too-large");
+  photos.forEach((photo, i) => body.append(`mynd${i + 1}`, photo, photo.name));
+  return body;
+}
 
 async function sendInquiry(payload: ContactPayload): Promise<void> {
-  if (!FORM_ENDPOINT) {
-    // Prófunarhamur: engin slóð komin, svo við þykjumst senda.
-    console.info("[LagnaBirnir] Fyrirspurn (prófun):", payload);
+  const body = await buildFormData(payload);
+  if (isLocalPreview()) {
+    console.info("[LagnaBirnir] Prófun á eigin tölvu – ekkert sent. Á lagnabirnir.is fer þetta til Netlify:",
+      Object.fromEntries(Array.from(body.entries()).map(([k, v]) => [k, v instanceof File ? `${v.name} (${formatBytes(v.size)})` : v])));
     await new Promise((resolve) => setTimeout(resolve, 600));
     return;
   }
-  const res = await fetch(FORM_ENDPOINT, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify(payload),
-  });
+  // Ekki setja Content-Type: vafrinn setur multipart/form-data sjálfur
+  const res = await fetch("/", { method: "POST", body });
   if (!res.ok) throw new Error(`Villa ${res.status}`);
 }
 
@@ -554,8 +604,14 @@ function initContactForm(): void {
       form.reset();
       uploader?.clear();
       setStatus(t("Takk! Fyrirspurnin er komin til mín og ég hef samband fljótlega."), "success");
-    } catch {
-      setStatus(t("Eitthvað fór úrskeiðis. Reyndu aftur eða hringdu beint."), "error");
+    } catch (err) {
+      const tooLarge = err instanceof Error && err.message === "too-large";
+      setStatus(
+        tooLarge
+          ? t("Myndirnar eru of stórar saman. Prófaðu færri myndir.")
+          : t("Eitthvað fór úrskeiðis. Reyndu aftur eða hringdu beint."),
+        "error"
+      );
     } finally {
       if (button) button.disabled = false;
     }

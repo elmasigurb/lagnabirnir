@@ -65,4 +65,9 @@ vefþjóna). `?lang=en` aftan við slóð opnar ensku beint.
 
 - **Símanúmer og netfang:** breytt í vefumsjóninni undir Stillingar (`content/stillingar.json`).
 - **Mynd af Birni:** hlaða henni upp í vefumsjóninni undir Stillingar.
-- **Tengja formið:** setja slóð í `FORM_ENDPOINT` í `src/main.ts`. Formið sendir `multipart/form-data` með myndunum í reitnum `photos`. Athugaðu að þjónustan sem þú velur taki við skrám (t.d. Formspree á greiddri áskrift, Netlify Forms eða eigin bakendi). Án slóðar er formið í prófunarham og skrifar bara í console.
+- **Formið (Netlify Forms):** Formið heitir `fyrirspurn` og er merkt `data-netlify="true"`. Í Netlify þarf einu sinni að:
+  1. **Forms → Enable form detection** og svo **Deploys → Trigger deploy** (svo Netlify finni formið).
+  2. **Project configuration → Notifications → Emails and webhooks → Form submission notifications → Add notification → Email notification**,
+     velja formið `fyrirspurn` og netfangið sem á að fá fyrirspurnirnar.
+  Fyrirspurnir og myndir sjást líka undir **Forms** í Netlify. Myndir eru minnkaðar í vafranum (Netlify leyfir mest 8 MB í hverri sendingu)
+  og sendar sem `mynd1`–`mynd5`. Í Live Server er ekkert sent – formið skrifar bara í console.

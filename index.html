@@ -287,7 +287,14 @@
           <p class="contact-phone" data-email-row hidden><span data-t="eda-sendu-post">Eða sendu póst:</span> <a href="#" data-email></a></p>
         </div>
 
-        <form class="contact-form" novalidate enctype="multipart/form-data" data-contact-form>
+        <form class="contact-form" name="fyrirspurn" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate enctype="multipart/form-data" data-contact-form>
+          <!-- Fyrir Netlify Forms: auðkenni forms, ruslpóstgildra og reitir fyrir myndirnar (TypeScript fyllir þá) -->
+          <input type="hidden" name="form-name" value="fyrirspurn" />
+          <p class="sr-only" aria-hidden="true"><label>Ekki fylla út: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+          <div hidden>
+            <input type="file" name="mynd1" tabindex="-1" /><input type="file" name="mynd2" tabindex="-1" /><input type="file" name="mynd3" tabindex="-1" /><input type="file" name="mynd4" tabindex="-1" /><input type="file" name="mynd5" tabindex="-1" />
+          </div>
+          <input type="hidden" name="service" value="" />
           <div class="field-row">
             <div class="field">
               <label for="name" data-t="nafn">Nafn</label>
@@ -314,7 +321,7 @@
           <div class="field">
             <span class="field-label" id="photos-label" data-t="myndir-valfrjalst">Myndir (valfrjálst)</span>
             <label class="dropzone" for="photos" data-dropzone>
-              <input id="photos" name="photos" type="file" accept="image/*" multiple class="sr-only" aria-labelledby="photos-label" aria-describedby="photos-hint" data-photo-input />
+              <input id="photos" type="file" accept="image/*" multiple class="sr-only" aria-labelledby="photos-label" aria-describedby="photos-hint" data-photo-input />
               <svg class="dropzone-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h3l2-2h6l2 2h3a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm8 3.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zm0 2a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"/></svg>
               <span class="dropzone-text"><strong data-t="baettu-vid-mynd">Bættu við mynd</strong> <span data-t="eda-dragdu-hana-hingad">eða dragðu hana hingað</span></span>
               <span class="dropzone-hint" id="photos-hint" data-t="mynd-af-lekanum-eda-bunadinum">Mynd af lekanum eða búnaðinum hjálpar mér að meta verkið. Allt að 5 myndir, hámark 10 MB hver.</span>

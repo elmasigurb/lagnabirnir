@@ -22,6 +22,7 @@ const TRANSLATIONS = {
     "Segðu mér aðeins frá verkinu.": "Please tell me a little about the job.",
     "Takk! Fyrirspurnin er komin til mín og ég hef samband fljótlega.": "Thank you! Your enquiry has reached me and I'll be in touch soon.",
     "Eitthvað fór úrskeiðis. Reyndu aftur eða hringdu beint.": "Something went wrong. Please try again or call me directly.",
+    "Myndirnar eru of stórar saman. Prófaðu færri myndir.": "The photos are too large together. Try fewer photos.",
     "{name} er ekki mynd.": "{name} is not an image.",
     "{name} er stærri en 10 MB.": "{name} is larger than 10 MB.",
     "Hámark {max} myndir.": "Maximum {max} photos.",
