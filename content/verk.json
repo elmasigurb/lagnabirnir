@@ -6,7 +6,7 @@
     "titill_en": "New bathroom",
     "lysing_is": "Endurnýjun lagna og uppsetning búnaðar",
     "lysing_en": "New pipes and fixtures installed",
-    "a_forsidu": true
+    "a_forsidu": false
   },
   {
     "mynd": "/img/verk/IMG_9734.jpeg",
@@ -33,7 +33,7 @@
     "titill_en": "Leak under a sink",
     "lysing_is": "Greining og viðgerð á tengingu",
     "lysing_en": "Connection traced and repaired",
-    "a_forsidu": false
+    "a_forsidu": true
   },
   {
     "mynd": "/img/verk/verk-05.svg",
