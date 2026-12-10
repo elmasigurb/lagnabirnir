@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-t="forsida-sidutitill">LagnaBirnir – Pípulagnir, viðgerðir og viðhald</title>
+  <meta name="description" content="Einn fagmaður í pípulögnum. Beint samband, engir milliliðir. Leki, blöndunartæki, ofnar, eldhús og baðherbergi." data-t-content="forsida-lysing-leitarvelar" />
+  <link rel="icon" href="img/logo-mark.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script>
+    /* Sýna ensku strax ef hún var valin síðast (kemur í veg fyrir að íslenskan blikki) */
+    try {
+      var l = new URLSearchParams(location.search).get("lang") || localStorage.getItem("lang");
+      if (l === "en") {
+        document.documentElement.lang = "en";
+        document.documentElement.classList.add("i18n-pending");
+        setTimeout(function () { document.documentElement.classList.remove("i18n-pending"); }, 1500);
+      }
+    } catch (e) {}
+  </script>
+  <script src="dist/translations.js" defer></script>
+  <script src="dist/main.js" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="logo-mark" viewBox="112 84 146 186">
+      <g fill="currentColor">
+        <ellipse cx="133" cy="140" rx="17" ry="22" transform="rotate(-25 133 140)"/>
+        <ellipse cx="166" cy="108" rx="17" ry="22" transform="rotate(-8 166 108)"/>
+        <ellipse cx="204" cy="108" rx="17" ry="22" transform="rotate(8 204 108)"/>
+        <ellipse cx="237" cy="140" rx="17" ry="22" transform="rotate(25 237 140)"/>
+        <path d="M185 138C185 138 140 195 140 222A45 45 0 0 0 230 222C230 195 185 138 185 138Z"/>
+      </g>
+      <path d="M160 222A25 25 0 0 0 176 248" fill="none" stroke="var(--logo-shine)" stroke-width="7" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#main" data-t="fara-beint-i-efni">Fara beint í efni</a>
+
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="LagnaBirnir, forsíða" data-t-aria-label="lagnabirnir-forsida-aria">
+        <svg class="logo-mark" aria-hidden="true"><use href="#logo-mark" /></svg>
+        <span class="brand-text">
+          <span class="brand-name" data-t="lagnabirnir">LagnaBirnir</span>
+          <span class="brand-tag" data-t="beint-samband-vandad-verk">Beint samband · Vandað verk</span>
+        </span>
+      </a>
+
+      <a href="tel:+3546955224" class="header-phone header-phone-mobile" aria-label="Hringja í síma 695-5224">
+        <svg class="phone-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="sr-only" data-t="opna-valmynd">Opna valmynd</span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" data-nav>
+        <ul>
+          <li><a href="thjonusta.html" data-t="thjonusta">Þjónusta</a></li>
+          <li><a href="verk.html" data-t="verkin">Verkin</a></li>
+          <li><a href="#um-mig" data-t="um-mig">Um mig</a></li>
+          <li><a href="#spurningar" data-t="spurningar-og-svor">Spurningar og svör</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="tel:+3546955224" class="header-phone">
+            <svg class="phone-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+            <span data-phone>695-5224</span>
+          </a>
+          <a href="#samband" class="btn btn-primary btn-sm"><span data-t="hafa-samband">Hafa samband</span> <span aria-hidden="true">↗</span></a>
+        </div>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Velja tungumál" data-lang-switch data-t-aria-label="velja-tungumal-aria">
+        <button type="button" data-lang="is" lang="is" aria-pressed="true">ÍS</button>
+        <span aria-hidden="true">|</span>
+        <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow" data-t="pipulagnir-vidgerdir-vidhald">Pípulagnir · Viðgerðir · Viðhald</p>
+          <h1 data-t="thinn-madur-i-pipulognum">Þinn maður<br />í pípulögnum.</h1>
+          <p class="lead" data-t="fra-fyrsta-simtali-til-sidasta">
+            Frá fyrsta símtali til síðasta frágangs.<br />
+            Ég sé sjálfur um verkið og legg metnað í að skila því vel.
+          </p>
+          <div class="hero-actions">
+            <a href="#samband" class="btn btn-primary"><span data-t="segdu-mer-fra-verkinu">Segðu mér frá verkinu</span> <span aria-hidden="true">↗</span></a>
+            <a href="thjonusta.html" class="btn-link"><span data-t="skoda-thjonustu">Skoða þjónustu</span> <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="hero-note" data-t="einn-fagmadur-beint-samband-engir">Einn fagmaður. Beint samband. Engir milliliðir.</p>
+        </div>
+        <div class="hero-media">
+          <!-- Skiptu út fyrir mynd af Birni: <img src="img/bjorn.jpg" alt="Björn pípulagningamaður"> -->
+          <div class="portrait-placeholder" data-portrait role="img" aria-label="Mynd af eiganda kemur hér" data-t-aria-label="mynd-af-eiganda-kemur-her-aria"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kostir -->
+    <section class="strip" aria-label="Kostir" data-t-aria-label="kostir-aria">
+      <div class="container strip-inner">
+        <p><span class="num">01</span> <span data-t="sami-madur-fra-upphafi-til-enda">Sami maður frá upphafi til enda</span></p>
+        <p><span class="num">02</span> <span data-t="verk-og-verd-raedd-fyrirfram">Verk og verð rædd fyrirfram</span></p>
+        <p><span class="num">03</span> <span data-t="snyrtileg-vinnubrogd">Snyrtileg vinnubrögð</span></p>
+      </div>
+    </section>
+
+    <!-- Þjónusta -->
+    <section class="section services" id="thjonusta">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-t="hvad-get-eg-gert-fyrir-thig">Hvað get ég gert fyrir þig?</p>
+            <h2 data-t="smatt-og-stort-vel-fra-ollu-gengid">Smátt og stórt.<br />Vel frá öllu gengið.</h2>
+          </div>
+          <p class="section-intro" data-t="hvort-sem-eitthvad-lekur-eda-nytt">Hvort sem eitthvað lekur eða nýtt verkefni er á döfinni, þá er gott að byrja á samtali.</p>
+        </div>
+
+        <ul class="service-list">
+          <li>
+            <a href="thjonusta.html#leki" class="service-row">
+              <span class="num">01</span>
+              <h3 data-t="leki-og-vidgerdir">Leki og viðgerðir</h3>
+              <p data-t="greining-og-vidgerdir-a-lekum-rorum">Greining og viðgerðir á lekum, rörum og tengingum.</p>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="thjonusta.html#blondunartaeki" class="service-row">
+              <span class="num">02</span>
+              <h3 data-t="blondunartaeki-og-salerni">Blöndunartæki og salerni</h3>
+              <p data-t="uppsetning-endurnyjun-og-vidgerdir-a">Uppsetning, endurnýjun og viðgerðir á búnaði.</p>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="thjonusta.html#ofnar" class="service-row">
+              <span class="num">03</span>
+              <h3 data-t="ofnar-og-hitakerfi">Ofnar og hitakerfi</h3>
+              <p data-t="vidhald-og-vidgerdir-til-ad-halda">Viðhald og viðgerðir til að halda heimilinu hlýju.</p>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="thjonusta.html#eldhus-bad" class="service-row">
+              <span class="num">04</span>
+              <h3 data-t="eldhus-og-badherbergi">Eldhús og baðherbergi</h3>
+              <p data-t="lagnavinna-vid-endurbaetur-og">Lagnavinna við endurbætur og uppsetningu.</p>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Nýleg verk -->
+    <section class="section work-teaser">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-t="nyleg-verk">Nýleg verk</p>
+            <h2 data-t="sjon-er-sogu-rikari">Sjón er sögu ríkari.</h2>
+          </div>
+          <a href="verk.html" class="btn-link"><span data-t="sja-oll-verkin">Sjá öll verkin</span> <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="work-grid work-grid-3" data-gallery data-gallery-list="featured">
+          <figure class="work-item" data-category="eldhus-bad">
+            <a href="img/verk/verk-01.svg" class="work-link" data-lightbox data-caption="Nýtt baðherbergi – Endurnýjun lagna og uppsetning búnaðar">
+              <img src="img/verk/verk-01.svg" alt="Nýtt baðherbergi" loading="lazy" width="800" height="600" />
+            </a>
+            <figcaption>
+              <span class="tag">Eldhús og baðherbergi</span>
+              <strong>Nýtt baðherbergi</strong>
+              <span>Endurnýjun lagna og uppsetning búnaðar</span>
+            </figcaption>
+          </figure>
+          <figure class="work-item" data-category="ofnar">
+            <a href="img/verk/verk-02.svg" class="work-link" data-lightbox data-caption="Ofnaskipti í stofu – Nýir ofnar og ofnalokar">
+              <img src="img/verk/verk-02.svg" alt="Ofnaskipti í stofu" loading="lazy" width="800" height="600" />
+            </a>
+            <figcaption>
+              <span class="tag">Ofnar og hitakerfi</span>
+              <strong>Ofnaskipti í stofu</strong>
+              <span>Nýir ofnar og ofnalokar</span>
+            </figcaption>
+          </figure>
+          <figure class="work-item" data-category="blondunartaeki">
+            <a href="img/verk/verk-03.svg" class="work-link" data-lightbox data-caption="Blöndunartæki í eldhúsi – Skipt um tæki og tengingar">
+              <img src="img/verk/verk-03.svg" alt="Blöndunartæki í eldhúsi" loading="lazy" width="800" height="600" />
+            </a>
+            <figcaption>
+              <span class="tag">Blöndunartæki og salerni</span>
+              <strong>Blöndunartæki í eldhúsi</strong>
+              <span>Skipt um tæki og tengingar</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Um mig -->
+    <section class="section about" id="um-mig">
+      <div class="container about-inner">
+        <div>
+          <p class="eyebrow" data-t="litill-rekstur-personuleg-thjonusta">Lítill rekstur. Persónuleg þjónusta.</p>
+          <p class="about-title" data-t="eg-svara-eg-maeti-eg-klara-verkid">Ég svara.<br />Ég mæti.<br />Ég klára verkið.</p>
+        </div>
+        <div class="about-body">
+          <blockquote data-t="thu-att-ad-vita-hver-kemur-heim-til">„Þú átt að vita hver kemur heim til þín — og geta talað beint við þann sem vinnur verkið.“</blockquote>
+          <p data-t="eg-rek-mina-eigin-piputhjonustu-og">Ég rek mína eigin pípuþjónustu og sé sjálfur um verkefnin sem ég tek að mér. Mér finnst mikilvægt að hlusta, útskýra hvað þarf að gera og ganga vel um heimilið þitt.</p>
+          <p class="about-strong" data-t="engin-soludeild-engir-millilidir">Engin söludeild. Engir milliliðir. Bara beint og gott samstarf.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ferlið -->
+    <section class="section process">
+      <div class="container">
+        <p class="eyebrow" data-t="svona-gengur-thetta-fyrir-sig">Svona gengur þetta fyrir sig</p>
+        <h2 data-t="einfalt-fra-fyrsta-samtali">Einfalt frá fyrsta samtali.</h2>
+        <ol class="steps">
+          <li>
+            <span class="num">01</span>
+            <h3 data-t="thu-hefur-samband">Þú hefur samband</h3>
+            <p data-t="segdu-mer-fra-thvi-sem-tharf-ad-laga">Segðu mér frá því sem þarf að laga eða því sem þú ert að skipuleggja.</p>
+          </li>
+          <li>
+            <span class="num">02</span>
+            <h3 data-t="eg-fer-yfir-verkefnid">Ég fer yfir verkefnið</h3>
+            <p data-t="vid-raedum-umfang-naestu-skref-og">Við ræðum umfang, næstu skref og verð áður en verkið hefst.</p>
+          </li>
+          <li>
+            <span class="num">03</span>
+            <h3 data-t="eg-se-um-verkid">Ég sé um verkið</h3>
+            <p data-t="eg-vinn-verkid-fer-yfir-nidurstoduna">Ég vinn verkið, fer yfir niðurstöðuna með þér og geng snyrtilega frá.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Spurningar -->
+    <section class="section faq" id="spurningar">
+      <div class="container faq-inner">
+        <div>
+          <p class="eyebrow" data-t="gott-ad-vita">Gott að vita</p>
+          <h2 data-t="spurningar-adur-en-thu-hefur-samband">Spurningar<br />áður en þú<br />hefur samband?</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3 data-t="tekurdu-ad-ther-smaerri-verk">Tekurðu að þér smærri verk?</h3>
+            <p data-t="ja-thu-matt-hafa-samband-vegna">Já, þú mátt hafa samband vegna smærri viðgerða jafnt sem stærri verkefna. Við förum saman yfir það sem þarf að gera.</p>
+          </div>
+          <div class="faq-item">
+            <h3 data-t="get-eg-fengid-verdmat">Get ég fengið verðmat?</h3>
+            <p data-t="sendu-mer-lysingu-a-verkinu-eg-fer">Sendu mér lýsingu á verkinu. Ég fer yfir umfangið með þér og við ræðum verð áður en vinna hefst.</p>
+          </div>
+          <div class="faq-item">
+            <h3 data-t="hvenaer-geturdu-komid">Hvenær geturðu komið?</h3>
+            <p data-t="thad-fer-eftir-verkefninu-og">Það fer eftir verkefninu og stöðunni hjá mér. Hafðu samband og við finnum tíma sem hentar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Samband -->
+    <section class="section contact" id="samband">
+      <div class="container contact-inner">
+        <div class="contact-text">
+          <p class="eyebrow" data-t="hofum-samband">Höfum samband</p>
+          <h2 data-t="hvad-get-eg-gert-fyrir-thig-2">Hvað get ég<br />gert fyrir þig?</h2>
+          <p class="lead" data-t="segdu-mer-stuttlega-fra-verkinu-og">Segðu mér stuttlega frá verkinu og ég hef samband við þig til að ræða framhaldið.</p>
+          <p class="contact-note" data-t="fyrirspurnin-fer-beint-til-min">Fyrirspurnin fer beint til mín.</p>
+          <p class="contact-phone"><span data-t="eda-hringdu">Eða hringdu:</span> <a href="tel:+3546955224" data-phone>695-5224</a></p>
+          <p class="contact-phone" data-email-row hidden><span data-t="eda-sendu-post">Eða sendu póst:</span> <a href="#" data-email></a></p>
+        </div>
+
+        <form class="contact-form" novalidate enctype="multipart/form-data" data-contact-form>
+          <div class="field-row">
+            <div class="field">
+              <label for="name" data-t="nafn">Nafn</label>
+              <input id="name" name="name" type="text" placeholder="Nafnið þitt" autocomplete="name" required data-t-placeholder="nafnid-thitt-placeholder" />
+              <p class="field-error" data-error-for="name"></p>
+            </div>
+            <div class="field">
+              <label for="phone" data-t="simi-valfrjalst">Sími (valfrjálst)</label>
+              <input id="phone" name="phone" type="tel" placeholder="Símanúmer" autocomplete="tel" data-t-placeholder="simanumer-placeholder" />
+              <p class="field-error" data-error-for="phone"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="email" data-t="netfang">Netfang</label>
+            <input id="email" name="email" type="email" placeholder="Netfangið þitt" autocomplete="email" required data-t-placeholder="netfangid-thitt-placeholder" />
+            <p class="field-error" data-error-for="email"></p>
+          </div>
+          <div class="field">
+            <label for="message" data-t="hvad-tharf-ad-gera">Hvað þarf að gera?</label>
+            <textarea id="message" name="message" rows="4" placeholder="Stutt lýsing á verkinu…" required data-t-placeholder="stutt-lysing-a-verkinu-placeholder"></textarea>
+            <p class="field-error" data-error-for="message"></p>
+          </div>
+
+          <div class="field">
+            <span class="field-label" id="photos-label" data-t="myndir-valfrjalst">Myndir (valfrjálst)</span>
+            <label class="dropzone" for="photos" data-dropzone>
+              <input id="photos" name="photos" type="file" accept="image/*" multiple class="sr-only" aria-labelledby="photos-label" aria-describedby="photos-hint" data-photo-input />
+              <svg class="dropzone-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h3l2-2h6l2 2h3a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm8 3.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zm0 2a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"/></svg>
+              <span class="dropzone-text"><strong data-t="baettu-vid-mynd">Bættu við mynd</strong> <span data-t="eda-dragdu-hana-hingad">eða dragðu hana hingað</span></span>
+              <span class="dropzone-hint" id="photos-hint" data-t="mynd-af-lekanum-eda-bunadinum">Mynd af lekanum eða búnaðinum hjálpar mér að meta verkið. Allt að 5 myndir, hámark 10 MB hver.</span>
+            </label>
+            <ul class="photo-list" data-photo-list aria-label="Valdar myndir" data-t-aria-label="valdar-myndir-aria"></ul>
+            <p class="field-error" data-error-for="photos"></p>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">
+            <span data-t="senda-fyrirspurn">Senda fyrirspurn</span> <span aria-hidden="true">↗</span>
+          </button>
+          <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+          <p class="form-privacy" data-t="eg-nota-upplysingarnar-adeins-til-ad">Ég nota upplýsingarnar aðeins til að svara fyrirspurninni þinni.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="index.html" class="brand brand-footer" aria-label="LagnaBirnir, forsíða" data-t-aria-label="lagnabirnir-forsida-aria">
+        <svg class="logo-mark" aria-hidden="true"><use href="#logo-mark" /></svg>
+        <span class="brand-name" data-t="lagnabirnir">LagnaBirnir</span>
+      </a>
+      <nav aria-label="Fótur" data-t-aria-label="fotur-aria">
+        <a href="thjonusta.html" data-t="thjonusta">Þjónusta</a>
+        <a href="verk.html" data-t="verkin">Verkin</a>
+        <a href="#um-mig" data-t="um-mig">Um mig</a>
+        <a href="#samband" data-t="hafa-samband">Hafa samband</a>
+        <a href="tel:+3546955224" data-phone>695-5224</a>
+        <a href="#" data-email hidden></a>
+      </nav>
+      <p>© <span data-year>2026</span> <span data-t="lagnabirnir">LagnaBirnir</span></p>
+    </div>
+  </footer>
+</body>
+</html>

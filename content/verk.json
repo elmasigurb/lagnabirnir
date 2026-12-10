@@ -1,0 +1,56 @@
+[
+  {
+    "mynd": "/img/verk/verk-01.svg",
+    "flokkur": "eldhus-bad",
+    "titill_is": "Nýtt baðherbergi",
+    "titill_en": "New bathroom",
+    "lysing_is": "Endurnýjun lagna og uppsetning búnaðar",
+    "lysing_en": "New pipes and fixtures installed",
+    "a_forsidu": true
+  },
+  {
+    "mynd": "/img/verk/verk-02.svg",
+    "flokkur": "ofnar",
+    "titill_is": "Ofnaskipti í stofu",
+    "titill_en": "Living room radiators replaced",
+    "lysing_is": "Nýir ofnar og ofnalokar",
+    "lysing_en": "New radiators and valves",
+    "a_forsidu": true
+  },
+  {
+    "mynd": "/img/verk/verk-03.svg",
+    "flokkur": "blondunartaeki",
+    "titill_is": "Blöndunartæki í eldhúsi",
+    "titill_en": "Kitchen tap",
+    "lysing_is": "Skipt um tæki og tengingar",
+    "lysing_en": "New tap and connections",
+    "a_forsidu": true
+  },
+  {
+    "mynd": "/img/verk/verk-04.svg",
+    "flokkur": "leki",
+    "titill_is": "Leki undir vaski",
+    "titill_en": "Leak under a sink",
+    "lysing_is": "Greining og viðgerð á tengingu",
+    "lysing_en": "Connection traced and repaired",
+    "a_forsidu": false
+  },
+  {
+    "mynd": "/img/verk/verk-05.svg",
+    "flokkur": "eldhus-bad",
+    "titill_is": "Sturta með innfelldum tækjum",
+    "titill_en": "Shower with built-in fittings",
+    "lysing_is": "Lagnavinna við endurbætur",
+    "lysing_en": "Plumbing for renovations",
+    "a_forsidu": false
+  },
+  {
+    "mynd": "/img/verk/verk-06.svg",
+    "flokkur": "ofnar",
+    "titill_is": "Hitakerfi yfirfarið",
+    "titill_en": "Heating system serviced",
+    "lysing_is": "Viðhald og stilling",
+    "lysing_en": "Maintenance and balancing",
+    "a_forsidu": false
+  }
+]

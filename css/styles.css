@@ -1,0 +1,549 @@
+/* ==========================================================
+   LagnaBirnir – grunnstílar
+   ========================================================== */
+
+:root {
+  --green-900: #172e24;
+  --green-800: #1f3a2e;
+  --green-700: #2f4d3e;
+  --sage-400: #b8c99a;
+  --sage-300: #cbd8b2;
+  --sage-100: #e3e9d4;
+  --sage-50: #e9eddf;
+  --paper: #f4f5ee;
+  --paper-input: #f4f5ee;
+  --text: #1c2b23;
+  --text-muted: #56635b;
+  --text-on-dark: #f1f3ea;
+  --text-on-dark-muted: #c9d2c3;
+  --line: #d9ddce;
+  --error: #b3412e;
+  --error-on-dark: #f0a08f;
+
+  --font-serif: "Lora", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --container: 1200px;
+  --radius: 4px;
+  --header-h: 84px;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3, p, ul, ol, blockquote { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+
+.container {
+  width: min(100% - 3rem, var(--container));
+  margin-inline: auto;
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.skip-link {
+  position: absolute; left: 1rem; top: -3rem; z-index: 100;
+  background: var(--sage-400); color: var(--green-900);
+  padding: .5rem 1rem; border-radius: var(--radius);
+}
+.skip-link:focus { top: 1rem; }
+
+:focus-visible { outline: 2px solid var(--sage-400); outline-offset: 3px; }
+
+/* ---------- Leturgerðir ---------- */
+h1, h2, .about-title, blockquote {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+h1 { font-size: clamp(2.6rem, 5.5vw, 4.25rem); }
+h2 { font-size: clamp(2rem, 4vw, 3rem); }
+
+.eyebrow {
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+  color: var(--text-muted);
+}
+.lead { font-size: 1.1rem; }
+.num { font-size: .75rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+/* ---------- Hnappar ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+  font: 600 .95rem/1 var(--font-sans);
+  padding: 1rem 1.5rem;
+  border-radius: var(--radius);
+  border: 0; cursor: pointer; text-decoration: none;
+  transition: background-color .2s, transform .12s ease, box-shadow .12s ease;
+}
+.btn-primary {
+  --btn-ledge: #8a9d6c;
+  background: var(--sage-400); color: var(--green-900);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .35),
+    0 4px 0 var(--btn-ledge),
+    0 8px 16px rgba(0, 0, 0, .35);
+}
+.btn-primary:hover {
+  background: var(--sage-300);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .4),
+    0 5px 0 var(--btn-ledge),
+    0 10px 20px rgba(0, 0, 0, .35);
+}
+.btn-primary:active {
+  transform: translateY(4px);
+  box-shadow:
+    inset 0 2px 4px rgba(23, 46, 36, .25),
+    0 0 0 var(--btn-ledge),
+    0 2px 4px rgba(0, 0, 0, .3);
+}
+.btn-primary[disabled] { transform: none; }
+.btn-sm { padding: .75rem 1.15rem; font-size: .875rem; }
+.btn-block { width: 100%; justify-content: space-between; padding: 1.15rem 1.5rem; }
+.btn-link {
+  font-size: .95rem; font-weight: 500; text-decoration: none;
+  display: inline-flex; gap: .4rem; align-items: center;
+}
+.btn-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- Haus ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--green-900);
+  color: var(--text-on-dark);
+  transition: box-shadow .2s;
+}
+.site-header.is-scrolled { box-shadow: 0 1px 0 rgba(255, 255, 255, .08); }
+.header-inner {
+  height: var(--header-h);
+  display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+}
+.brand { text-decoration: none; display: flex; align-items: center; gap: .75rem; }
+.brand-text { display: flex; flex-direction: column; gap: .2rem; }
+.brand-tag { white-space: nowrap; }
+.logo-mark { width: 30px; height: 38px; flex-shrink: 0; color: var(--sage-400); --logo-shine: var(--green-900); }
+.brand-footer .logo-mark { width: 22px; height: 28px; color: var(--green-700); --logo-shine: var(--paper); }
+.brand-name { font-family: var(--font-serif); font-size: 1.6rem; line-height: 1; }
+.brand-tag {
+  font-size: .6rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--text-on-dark-muted);
+}
+.site-nav { display: flex; align-items: center; gap: 2.5rem; flex: 1; justify-content: space-between; margin-left: 4rem; }
+.site-nav ul { display: flex; gap: 2.25rem; margin-inline: auto; }
+.site-nav ul a { text-decoration: none; font-size: .9rem; font-weight: 500; }
+.site-nav ul a:hover { color: var(--sage-400); }
+
+.nav-toggle {
+  display: none;
+  background: none; border: 0; padding: .5rem; cursor: pointer;
+  flex-direction: column; gap: 6px;
+}
+.nav-toggle-bar { display: block; width: 24px; height: 2px; background: var(--text-on-dark); transition: transform .2s; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:first-of-type { transform: translateY(4px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:last-of-type { transform: translateY(-4px) rotate(-45deg); }
+
+/* ---------- Hero ---------- */
+.hero { background: var(--green-900); color: var(--text-on-dark); padding: 3rem 0 5rem; }
+.hero .eyebrow { color: var(--text-on-dark-muted); }
+.hero-inner {
+  display: grid; grid-template-columns: 1.15fr 1fr; gap: 4rem; align-items: center;
+}
+.hero h1 { margin-bottom: 1.5rem; }
+.hero .lead { color: var(--text-on-dark-muted); margin-bottom: 2rem; }
+.hero-actions { display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; margin-bottom: 1.75rem; }
+.hero-note { font-size: .82rem; color: var(--text-on-dark-muted); }
+.hero-media { justify-self: end; width: 100%; max-width: 480px; }
+.portrait-placeholder,
+.hero-media img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 200px 200px 6px 6px;
+  object-fit: cover;
+}
+.portrait-placeholder { background: var(--paper); }
+
+/* ---------- Kostir ---------- */
+.strip { background: var(--sage-100); padding: 1.5rem 0; }
+.strip-inner { display: flex; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
+.strip p { font-size: .9rem; font-weight: 500; display: flex; gap: .75rem; align-items: baseline; }
+
+/* ---------- Almennir hlutar ---------- */
+.section { padding: 6rem 0; }
+.section-head {
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem;
+  margin-bottom: 2.5rem;
+}
+.section-intro { max-width: 22rem; color: var(--text-muted); font-size: .95rem; }
+
+/* ---------- Þjónusta ---------- */
+.service-list { border-top: 1px solid var(--line); }
+.service-list li { border-bottom: 1px solid var(--line); }
+.service-row {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1.4fr) minmax(0, 2fr) auto;
+  align-items: center; gap: 1rem;
+  padding: 1.75rem 0;
+  text-decoration: none;
+  transition: padding .25s, background-color .25s;
+}
+.service-row h3 { font-family: var(--font-serif); font-weight: 400; font-size: 1.6rem; }
+.service-row p { color: var(--text-muted); font-size: .92rem; }
+.service-row .arrow { font-size: 1.25rem; transition: transform .25s; }
+.service-row:hover { padding-left: .75rem; padding-right: .75rem; background: var(--sage-50); }
+.service-row:hover .arrow { transform: translate(3px, -3px); }
+
+/* ---------- Um mig ---------- */
+.about { background: var(--sage-100); }
+.about-inner { display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; align-items: start; }
+.about-title { font-size: clamp(2rem, 3.6vw, 2.75rem); line-height: 1.3; }
+.about-body blockquote { font-size: clamp(1.5rem, 2.5vw, 2rem); line-height: 1.35; margin-bottom: 1.5rem; }
+.about-body p { color: var(--text-muted); margin-bottom: 1.5rem; max-width: 52rem; }
+.about-body .about-strong { color: var(--text); font-weight: 600; font-size: .95rem; margin: 0; }
+
+/* ---------- Ferlið ---------- */
+.process h2 { margin-bottom: 3rem; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+.steps li { border-top: 1px solid var(--line); padding-top: 1.5rem; }
+.steps h3 { font-size: 1.2rem; font-weight: 600; margin: .75rem 0 .75rem; }
+.steps p { color: var(--text-muted); font-size: .92rem; }
+
+/* ---------- Spurningar ---------- */
+.faq { background: var(--sage-50); }
+.faq-inner { display: grid; grid-template-columns: 1fr 1.6fr; gap: 4rem; }
+.faq h2 { line-height: 1.35; }
+.faq-list { display: flex; flex-direction: column; gap: 2rem; }
+.faq-item h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: .6rem; }
+.faq-item p { color: var(--text-muted); font-size: .92rem; }
+
+/* ---------- Samband ---------- */
+.contact { background: var(--green-900); color: var(--text-on-dark); }
+.contact .eyebrow { color: var(--text-on-dark-muted); }
+.contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; }
+.contact h2 { margin-bottom: 1.5rem; }
+.contact .lead { color: var(--text-on-dark-muted); margin-bottom: 2rem; }
+.contact-note { font-size: .85rem; color: var(--text-on-dark-muted); }
+
+.contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.field { display: flex; flex-direction: column; gap: .45rem; }
+.field label { font-size: .85rem; font-weight: 500; }
+.field input,
+.field textarea {
+  font: inherit; font-size: .95rem;
+  color: var(--text);
+  background: var(--paper-input);
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  padding: .9rem 1rem;
+  transition: border-color .2s;
+}
+.field textarea { resize: vertical; min-height: 8rem; }
+.field input::placeholder,
+.field textarea::placeholder { color: #7c867f; }
+.field input:focus,
+.field textarea:focus { outline: none; border-color: var(--sage-400); }
+.field.has-error input,
+.field.has-error textarea { border-color: var(--error-on-dark); }
+.field-error { font-size: .8rem; color: var(--error-on-dark); min-height: 0; }
+.field-error:empty { display: none; }
+
+.contact-form .btn-block { margin-top: .5rem; }
+.contact-form .btn[disabled] { opacity: .6; cursor: progress; }
+.form-status { font-size: .9rem; font-weight: 500; }
+.form-status:empty { display: none; }
+.form-status.is-success { color: var(--sage-400); }
+.form-status.is-error { color: var(--error-on-dark); }
+.form-privacy { font-size: .78rem; color: var(--text-on-dark-muted); }
+
+/* ---------- Fótur ---------- */
+.site-footer { padding: 2rem 0; border-top: 1px solid var(--line); }
+.footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+.site-footer .brand-name { font-size: 1.4rem; }
+.site-footer nav { display: flex; gap: 1.75rem; }
+.site-footer nav a { text-decoration: none; font-size: .85rem; font-weight: 500; }
+.site-footer nav a:hover { text-decoration: underline; }
+.site-footer p { font-size: .8rem; color: var(--text-muted); }
+
+
+/* ---------- Sími í haus ---------- */
+.nav-actions { display: flex; align-items: center; gap: 1.5rem; }
+.header-phone {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-weight: 600; font-size: .95rem; text-decoration: none; white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.header-phone:hover { color: var(--sage-400); }
+.phone-icon { width: 16px; height: 16px; fill: var(--sage-400); flex-shrink: 0; }
+.header-phone-mobile { display: none; }
+.site-nav ul a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
+
+/* ---------- Þjónustusíða: hero ---------- */
+.page-hero { background: var(--sage-100); padding: 2rem 0 5rem; }
+.page-hero-inner { display: grid; grid-template-columns: 1.6fr 1fr; gap: 4rem; align-items: end; }
+.breadcrumb { font-size: .8rem; color: var(--text-muted); margin-bottom: 3.5rem; display: flex; gap: .5rem; }
+.breadcrumb a { text-decoration: none; }
+.breadcrumb a:hover { text-decoration: underline; }
+.page-hero h1 { margin-bottom: 1.25rem; }
+.page-hero .lead { color: var(--text-muted); max-width: 40rem; }
+.help-card {
+  background: var(--green-900); color: var(--text-on-dark);
+  border-radius: 8px; padding: 2rem;
+}
+.help-card .eyebrow { color: var(--text-on-dark-muted); margin-bottom: 1rem; }
+.help-card-title { font-family: var(--font-serif); font-size: 1.9rem; line-height: 1.2; margin-bottom: 1rem; }
+.help-card p:not(.eyebrow):not(.help-card-title) { color: var(--text-on-dark-muted); font-size: .92rem; margin-bottom: 1.5rem; }
+
+/* ---------- Þjónustuspjöld ---------- */
+.service-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+.service-card {
+  background: #fff; border-radius: 8px; padding: 2rem;
+  display: flex; flex-direction: column;
+  scroll-margin-top: calc(var(--header-h) + 1.5rem);
+}
+.service-card:target { outline: 2px solid var(--sage-400); }
+.service-card-top { display: flex; justify-content: space-between; margin-bottom: 1.25rem; }
+.tag { font-size: .65rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); }
+.service-card h3 { font-family: var(--font-serif); font-weight: 400; font-size: 1.75rem; margin-bottom: .75rem; }
+.service-card > p { color: var(--text-muted); font-size: .95rem; margin-bottom: 1.25rem; }
+.dash-list { display: flex; flex-direction: column; gap: .5rem; margin-bottom: 1.75rem; font-size: .9rem; }
+.dash-list li { display: flex; gap: .75rem; }
+.dash-list li::before { content: "—"; color: var(--text-muted); }
+.service-card-cta {
+  margin-top: auto; padding-top: 1.25rem; border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between;
+  font-weight: 600; font-size: .9rem; text-decoration: none;
+}
+.service-card-cta:hover span { transform: translate(3px, -3px); }
+.service-card-cta span { transition: transform .25s; }
+
+/* ---------- Verð ---------- */
+.pricing { background: var(--sage-100); }
+.pricing-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+.pricing-body p { color: var(--text-muted); margin-bottom: 1.5rem; }
+.pricing-body .pricing-strong { color: var(--text); font-weight: 600; margin-bottom: 1rem; }
+.pricing-list { display: flex; flex-direction: column; gap: .5rem; }
+.pricing-list li { display: flex; gap: 1rem; align-items: baseline; }
+
+/* ---------- Form: val og myndir ---------- */
+.contact-phone { margin-top: 1.25rem; font-size: .95rem; color: var(--text-on-dark-muted); }
+.contact-phone a { color: var(--text-on-dark); font-weight: 600; }
+.field-label { font-size: .85rem; font-weight: 500; }
+.select-wrap { position: relative; }
+.select-wrap::after {
+  content: ""; position: absolute; right: 1.1rem; top: 50%;
+  width: 8px; height: 8px; margin-top: -6px;
+  border-right: 2px solid var(--text); border-bottom: 2px solid var(--text);
+  transform: rotate(45deg); pointer-events: none;
+}
+.field select {
+  width: 100%; appearance: none;
+  font: inherit; font-size: .95rem; color: var(--text);
+  background: var(--paper-input);
+  border: 2px solid transparent; border-radius: var(--radius);
+  padding: .9rem 2.5rem .9rem 1rem; cursor: pointer;
+}
+.field select:focus { outline: none; border-color: var(--sage-400); }
+
+.dropzone {
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: .35rem;
+  padding: 1.5rem 1rem;
+  border: 2px dashed rgba(241, 243, 234, .35); border-radius: var(--radius);
+  cursor: pointer; transition: border-color .2s, background-color .2s;
+}
+.dropzone:hover,
+.dropzone.is-dragover,
+.dropzone:focus-within { border-color: var(--sage-400); background: rgba(184, 201, 154, .08); }
+.dropzone-icon { width: 28px; height: 28px; fill: var(--sage-400); margin-bottom: .25rem; }
+.dropzone-text { font-size: .92rem; }
+.dropzone-text strong { color: var(--sage-400); font-weight: 600; }
+.dropzone-hint { font-size: .78rem; color: var(--text-on-dark-muted); max-width: 26rem; }
+.field.has-error .dropzone { border-color: var(--error-on-dark); }
+
+.photo-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: .75rem; }
+.photo-list:empty { display: none; }
+.photo-item { position: relative; aspect-ratio: 1; border-radius: var(--radius); overflow: hidden; background: var(--green-800); }
+.photo-item img { width: 100%; height: 100%; object-fit: cover; }
+.photo-remove {
+  position: absolute; top: 4px; right: 4px;
+  width: 26px; height: 26px; border-radius: 50%; border: 0;
+  background: rgba(23, 46, 36, .85); color: var(--text-on-dark);
+  font-size: 1rem; line-height: 1; cursor: pointer;
+  display: grid; place-items: center;
+}
+.photo-remove:hover { background: var(--error); }
+.photo-size {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  font-size: .68rem; padding: .2rem .4rem;
+  background: rgba(23, 46, 36, .75); color: var(--text-on-dark);
+}
+
+
+/* ---------- Verkin: myndasafn ---------- */
+.page-hero-compact { padding-bottom: 4rem; }
+.work-teaser .section-head { align-items: flex-end; }
+.work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.work-item { margin: 0; display: flex; flex-direction: column; gap: .9rem; }
+.work-item[hidden] { display: none; }
+.work-link {
+  display: block; overflow: hidden; border-radius: 8px;
+  aspect-ratio: 4 / 3; background: var(--sage-100);
+}
+.work-link img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.work-link:hover img,
+.work-link:focus-visible img { transform: scale(1.04); }
+.work-item figcaption { display: flex; flex-direction: column; gap: .2rem; }
+.work-item figcaption strong { font-family: var(--font-serif); font-weight: 400; font-size: 1.3rem; }
+.work-item figcaption span:not(.tag) { color: var(--text-muted); font-size: .9rem; }
+
+.filters { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 2.5rem; }
+.filter-btn {
+  font: 500 .88rem/1 var(--font-sans);
+  padding: .7rem 1.1rem; border-radius: 999px;
+  border: 1px solid var(--line); background: transparent; color: var(--text);
+  cursor: pointer; transition: background-color .2s, border-color .2s;
+}
+.filter-btn:hover { border-color: var(--green-700); }
+.filter-btn.is-active { background: var(--green-900); border-color: var(--green-900); color: var(--text-on-dark); }
+.work-empty { color: var(--text-muted); padding: 3rem 0; text-align: center; }
+
+/* Ljósakassi (lightbox) */
+.lightbox {
+  border: 0; padding: 0; max-width: none; max-height: none;
+  width: 100%; height: 100%; background: transparent; color: var(--text-on-dark);
+}
+.lightbox::backdrop { background: rgba(15, 30, 23, .92); }
+.lightbox-inner {
+  height: 100%; display: grid; grid-template-rows: auto 1fr auto;
+  padding: 1rem 1.5rem 1.5rem;
+}
+.lightbox-top { display: flex; justify-content: space-between; align-items: center; font-size: .85rem; color: var(--text-on-dark-muted); }
+.lightbox-figure { margin: 0; display: grid; place-items: center; min-height: 0; position: relative; }
+.lightbox-figure img { max-width: calc(100% - 7rem); max-height: calc(100vh - 10rem); width: auto; height: auto; object-fit: contain; border-radius: 6px; }
+.lightbox-caption { text-align: center; padding-top: 1rem; font-size: .95rem; }
+.lightbox-btn {
+  border: 0; background: rgba(241, 243, 234, .1); color: var(--text-on-dark);
+  width: 44px; height: 44px; border-radius: 50%;
+  font-size: 1.4rem; line-height: 1; cursor: pointer;
+  display: grid; place-items: center; transition: background-color .2s;
+}
+.lightbox-btn:hover { background: rgba(241, 243, 234, .22); }
+.lightbox-prev, .lightbox-next { position: absolute; top: 50%; transform: translateY(-50%); }
+.lightbox-prev { left: 0; }
+.lightbox-next { right: 0; }
+
+
+/* ---------- Tungumálaval ---------- */
+.i18n-pending body { visibility: hidden; }
+.lang-switch {
+  display: flex; align-items: center; gap: .35rem;
+  margin-left: 1.5rem; font-size: .8rem; font-weight: 600; letter-spacing: .04em;
+  color: var(--text-on-dark-muted);
+}
+.lang-switch span { opacity: .5; }
+.lang-switch button {
+  font: inherit; color: inherit; background: none; border: 0; cursor: pointer;
+  padding: .35rem .3rem; border-radius: var(--radius);
+}
+.lang-switch button:hover { color: var(--text-on-dark); }
+.lang-switch button[aria-pressed="true"] { color: var(--sage-400); text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- Skjástærðir ---------- */
+@media (max-width: 1100px) {
+  .site-nav { margin-left: 2rem; gap: 1.5rem; }
+  .lang-switch { margin-left: 1rem; }
+  .site-nav ul { gap: 1.5rem; }
+}
+
+@media (max-width: 960px) {
+  .site-nav { margin-left: 2rem; gap: 1.5rem; }
+  .page-hero-inner, .pricing-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  .work-grid { grid-template-columns: 1fr 1fr; }
+  .site-nav ul { gap: 1.5rem; }
+  .hero-inner, .contact-inner { gap: 3rem; }
+  .about-inner, .faq-inner { grid-template-columns: 1fr; gap: 2rem; }
+}
+
+@media (max-width: 800px) {
+  :root { --header-h: 72px; }
+  .nav-toggle { display: flex; }
+  .site-nav {
+    position: absolute; top: var(--header-h); left: 0; right: 0;
+    margin: 0;
+    flex-direction: column; align-items: stretch; gap: 1.5rem;
+    background: var(--green-900);
+    padding: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, .08);
+    display: none;
+  }
+  .site-nav.is-open { display: flex; }
+  .nav-actions { flex-direction: column; align-items: stretch; gap: 1rem; }
+  .header-phone-mobile { display: inline-flex; margin-left: auto; padding: .5rem; order: 1; }
+  .lang-switch { margin-left: 0; order: 2; }
+  .nav-toggle { order: 3; }
+  .header-inner { gap: 1rem; }
+  .logo-mark { width: 26px; height: 33px; }
+  .header-phone-mobile .phone-icon { width: 22px; height: 22px; }
+  .service-grid { grid-template-columns: 1fr; }
+  .work-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .work-item figcaption strong { font-size: 1.05rem; }
+  .work-item figcaption span:not(.tag) { font-size: .8rem; }
+  .work-teaser .section-head { flex-direction: row; align-items: flex-end; flex-wrap: wrap; }
+  .lightbox-prev, .lightbox-next { top: auto; bottom: -3.6rem; transform: none; }
+  .lightbox-figure img { max-width: 100%; }
+  .breadcrumb { margin-bottom: 2rem; }
+  .site-nav ul { flex-direction: column; gap: 1.25rem; margin: 0; }
+  .site-nav ul a { font-size: 1.1rem; }
+
+  .hero { padding: 2rem 0 3.5rem; }
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-media { justify-self: stretch; max-width: 420px; }
+
+  .section { padding: 4rem 0; }
+  .section-head { flex-direction: column; align-items: flex-start; }
+  .strip-inner { flex-direction: column; gap: .75rem; }
+
+  .service-row { grid-template-columns: 2.5rem 1fr auto; row-gap: .35rem; }
+  .service-row h3 { font-size: 1.35rem; }
+  .service-row p { grid-column: 2 / 3; grid-row: 2; }
+  .service-row .arrow { grid-column: 3; grid-row: 1; }
+
+  .steps { grid-template-columns: 1fr; gap: 2rem; }
+  .contact-inner { grid-template-columns: 1fr; }
+  .field-row { grid-template-columns: 1fr; }
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 480px) {
+  .brand-tag { display: none; }
+  .header-inner { gap: .5rem; }
+  .lang-switch { gap: .15rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}

@@ -1,0 +1,858 @@
+# Pages CMS – stillingar fyrir vefumsjón LagnaBirnis
+# Skjölun: https://pagescms.org/docs/configuration/
+
+media:
+  input: img/verk
+  output: /img/verk
+
+content:
+  - name: verk
+    label: Verkin (myndir)
+    type: file
+    path: content/verk.json
+    list: true
+    fields:
+      - { name: mynd, label: Mynd, type: image, required: true }
+      - name: flokkur
+        label: Flokkur
+        type: select
+        required: true
+        options:
+          values:
+            - { value: leki, label: "Leki og viðgerðir" }
+            - { value: blondunartaeki, label: "Blöndunartæki og salerni" }
+            - { value: ofnar, label: "Ofnar og hitakerfi" }
+            - { value: eldhus-bad, label: "Eldhús og baðherbergi" }
+      - { name: titill_is, label: Titill (íslenska), type: string, required: true }
+      - { name: titill_en, label: Titill (enska), type: string }
+      - { name: lysing_is, label: Lýsing (íslenska), type: string }
+      - { name: lysing_en, label: Lýsing (enska), type: string }
+      - name: a_forsidu
+        label: Sýna á forsíðu
+        type: boolean
+        description: Fyrstu þrjú verkin sem hakað er við birtast undir „Nýleg verk“ á forsíðunni.
+
+  - name: stillingar
+    label: Stillingar (sími, netfang, mynd)
+    type: file
+    path: content/stillingar.json
+    fields:
+      - { name: simi, label: Símanúmer, type: string, required: true }
+      - name: netfang
+        label: Netfang
+        type: string
+        description: Birtist við formið og í fætinum. Skildu eftir autt ef það á ekki að birtast.
+      - name: mynd_af_eiganda
+        label: Mynd af Birni (forsíða)
+        type: image
+        description: Andlitsmynd í efsta hluta forsíðunnar. Best ef hún er upprétt (hærri en breið).
+
+  - name: textar-forsida
+    label: "Texti – Forsíða"
+    type: file
+    path: content/textar/forsida.json
+    fields:
+      - name: forsida-sidutitill
+        label: "LagnaBirnir – Pípulagnir, viðgerðir og viðhald"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: forsida-lysing-leitarvelar
+        label: "Einn fagmaður í pípulögnum. Beint samband, engir milliliðir. Leki,…"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: text }
+          - { name: en, label: Enska, type: text }
+      - name: thinn-madur-i-pipulognum
+        label: "Þinn maður / í pípulögnum."
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: text }
+          - { name: en, label: Enska, type: text }
+      - name: fra-fyrsta-simtali-til-sidasta
+        label: "Frá fyrsta símtali til síðasta frágangs. / Ég sé sjálfur um verkið…"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: text }
+          - { name: en, label: Enska, type: text }
+      - name: segdu-mer-fra-verkinu
+        label: "Segðu mér frá verkinu"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: skoda-thjonustu
+        label: "Skoða þjónustu"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: einn-fagmadur-beint-samband-engir
+        label: "Einn fagmaður. Beint samband. Engir milliliðir."
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: mynd-af-eiganda-kemur-her-aria
+        label: "Mynd af eiganda kemur hér"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: kostir-aria
+        label: "Kostir"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: sami-madur-fra-upphafi-til-enda
+        label: "Sami maður frá upphafi til enda"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: verk-og-verd-raedd-fyrirfram
+        label: "Verk og verð rædd fyrirfram"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: snyrtileg-vinnubrogd
+        label: "Snyrtileg vinnubrögð"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: hvad-get-eg-gert-fyrir-thig
+        label: "Hvað get ég gert fyrir þig?"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: smatt-og-stort-vel-fra-ollu-gengid
+        label: "Smátt og stórt. / Vel frá öllu gengið."
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: text }
+          - { name: en, label: Enska, type: text }
+      - name: hvort-sem-eitthvad-lekur-eda-nytt
+        label: "Hvort sem eitthvað lekur eða nýtt verkefni er á döfinni, þá er gott…"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: text }
+          - { name: en, label: Enska, type: text }
+      - name: greining-og-vidgerdir-a-lekum-rorum
+        label: "Greining og viðgerðir á lekum, rörum og tengingum."
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: uppsetning-endurnyjun-og-vidgerdir-a
+        label: "Uppsetning, endurnýjun og viðgerðir á búnaði."
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: vidhald-og-vidgerdir-til-ad-halda
+        label: "Viðhald og viðgerðir til að halda heimilinu hlýju."
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: lagnavinna-vid-endurbaetur-og
+        label: "Lagnavinna við endurbætur og uppsetningu."
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: nyleg-verk
+        label: "Nýleg verk"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: sjon-er-sogu-rikari
+        label: "Sjón er sögu ríkari."
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: sja-oll-verkin
+        label: "Sjá öll verkin"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: litill-rekstur-personuleg-thjonusta
+        label: "Lítill rekstur. Persónuleg þjónusta."
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: eg-svara-eg-maeti-eg-klara-verkid
+        label: "Ég svara. / Ég mæti. / Ég klára verkið."
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: text }
+          - { name: en, label: Enska, type: text }
+      - name: thu-att-ad-vita-hver-kemur-heim-til
+        label: "„Þú átt að vita hver kemur heim til þín — og geta talað beint við þ…"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: text }
+          - { name: en, label: Enska, type: text }
+      - name: eg-rek-mina-eigin-piputhjonustu-og
+        label: "Ég rek mína eigin pípuþjónustu og sé sjálfur um verkefnin sem ég te…"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: text }
+          - { name: en, label: Enska, type: text }
+      - name: engin-soludeild-engir-millilidir
+        label: "Engin söludeild. Engir milliliðir. Bara beint og gott samstarf."
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: text }
+          - { name: en, label: Enska, type: text }
+      - name: gott-ad-vita
+        label: "Gott að vita"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: spurningar-adur-en-thu-hefur-samband
+        label: "Spurningar / áður en þú / hefur samband?"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: text }
+          - { name: en, label: Enska, type: text }
+      - name: tekurdu-ad-ther-smaerri-verk
+        label: "Tekurðu að þér smærri verk?"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: ja-thu-matt-hafa-samband-vegna
+        label: "Já, þú mátt hafa samband vegna smærri viðgerða jafnt sem stærri ver…"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: text }
+          - { name: en, label: Enska, type: text }
+      - name: get-eg-fengid-verdmat
+        label: "Get ég fengið verðmat?"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: sendu-mer-lysingu-a-verkinu-eg-fer
+        label: "Sendu mér lýsingu á verkinu. Ég fer yfir umfangið með þér og við ræ…"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: text }
+          - { name: en, label: Enska, type: text }
+      - name: hvenaer-geturdu-komid
+        label: "Hvenær geturðu komið?"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: thad-fer-eftir-verkefninu-og
+        label: "Það fer eftir verkefninu og stöðunni hjá mér. Hafðu samband og við…"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: text }
+          - { name: en, label: Enska, type: text }
+
+  - name: textar-thjonusta
+    label: "Texti – Þjónusta"
+    type: file
+    path: content/textar/thjonusta.json
+    fields:
+      - name: thjonusta-sidutitill
+        label: "Þjónusta – LagnaBirnir pípulagnir"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: thjonusta-lysing-leitarvelar
+        label: "Leki og viðgerðir, blöndunartæki og salerni, ofnar og hitakerfi, el…"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: text }
+          - { name: en, label: Enska, type: text }
+      - name: retta-adstodin-fyrir-thitt-heimili
+        label: "Rétta aðstoðin / fyrir þitt heimili."
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: text }
+          - { name: en, label: Enska, type: text }
+      - name: eg-tek-ad-mer-vidgerdir-vidhald-og
+        label: "Ég tek að mér viðgerðir, viðhald og endurbætur á pípulögnum. Hér sé…"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: text }
+          - { name: en, label: Enska, type: text }
+      - name: ekki-viss-hvad-a-ad-bidja-um
+        label: "Ekki viss hvað á að biðja um?"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: segdu-mer-hvad-er-ad
+        label: "Segðu mér / hvað er að."
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: text }
+          - { name: en, label: Enska, type: text }
+      - name: thu-tharft-ekki-ad-thekkja-fagmalid
+        label: "Þú þarft ekki að þekkja fagmálið. Lýstu vandanum og ég hjálpa þér a…"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: text }
+          - { name: en, label: Enska, type: text }
+      - name: hvernig-get-eg-hjalpad
+        label: "Hvernig get ég hjálpað?"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: smaerri-vidgerdir-og-staerri
+        label: "Smærri viðgerðir og stærri verkefni"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: leki-a-ekki-ad-bida-eg-skoda-hvad
+        label: "Leki á ekki að bíða. Ég skoða hvað veldur vandanum og fer yfir mögu…"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: text }
+          - { name: en, label: Enska, type: text }
+      - name: vidgerdir-a-rorum-og-tengingum
+        label: "Viðgerðir á rörum og tengingum"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: leki-undir-voskum-og-vid-bunad
+        label: "Leki undir vöskum og við búnað"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: endurnyjun-slitinna-lagna
+        label: "Endurnýjun slitinna lagna"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: spyrja-um-vidgerd
+        label: "Spyrja um viðgerð"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: drypur-ur-krananum-eda-rennur
+        label: "Drýpur úr krananum eða rennur sífellt í salerni? Ég aðstoða við við…"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: text }
+          - { name: en, label: Enska, type: text }
+      - name: skipti-a-blondunartaekjum
+        label: "Skipti á blöndunartækjum"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: vidgerdir-og-uppsetning-salerna
+        label: "Viðgerðir og uppsetning salerna"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: tengingar-vid-vaska-og-annan-bunad
+        label: "Tengingar við vaska og annan búnað"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: spyrja-um-uppsetningu
+        label: "Spyrja um uppsetningu"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: godur-hiti-skiptir-mali-eg-skoda
+        label: "Góður hiti skiptir máli. Ég skoða ofna, tengingar og búnað og ráðle…"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: text }
+          - { name: en, label: Enska, type: text }
+      - name: vidgerdir-a-ofnum-og-tengingum
+        label: "Viðgerðir á ofnum og tengingum"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: skipti-a-ofnalokum
+        label: "Skipti á ofnalokum"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: vidhald-og-endurnyjun-bunadar
+        label: "Viðhald og endurnýjun búnaðar"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: spyrja-um-hitakerfi
+        label: "Spyrja um hitakerfi"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: ertu-ad-breyta-eda-baeta-eg-fer-yfir
+        label: "Ertu að breyta eða bæta? Ég fer yfir lagnavinnuna með þér áður en f…"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: text }
+          - { name: en, label: Enska, type: text }
+      - name: lagnavinna-vid-endurbaetur
+        label: "Lagnavinna við endurbætur"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: uppsetning-og-tenging-bunadar
+        label: "Uppsetning og tenging búnaðar"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: endurnyjun-lagna-i-eldhusi-og-badi
+        label: "Endurnýjun lagna í eldhúsi og baði"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: raeda-fyrirhugad-verkefni
+        label: "Ræða fyrirhugað verkefni"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: skyrt-fra-upphafi
+        label: "Skýrt frá upphafi"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: verd-og-umfang-raedum-thad-fyrst
+        label: "Verð og umfang. / Ræðum það fyrst."
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: text }
+          - { name: en, label: Enska, type: text }
+      - name: ekkert-verkefni-er-alveg-eins-eg-fer
+        label: "Ekkert verkefni er alveg eins. Ég fer yfir aðstæður og umfang með þ…"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: text }
+          - { name: en, label: Enska, type: text }
+      - name: gott-er-ad-hafa-eftirfarandi-med-i
+        label: "Gott er að hafa eftirfarandi með í fyrirspurninni:"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: stutta-lysingu-a-verkinu
+        label: "Stutta lýsingu á verkinu"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: stadsetningu-og-adstaedur
+        label: "Staðsetningu og aðstæður"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: oskir-um-timasetningu
+        label: "Óskir um tímasetningu"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: mynd-af-vandanum-ef-haegt-er
+        label: "Mynd af vandanum, ef hægt er"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+
+  - name: textar-verk
+    label: "Texti – Verkin"
+    type: file
+    path: content/textar/verk.json
+    fields:
+      - name: verk-sidutitill
+        label: "Verkin – LagnaBirnir pípulagnir"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: verk-lysing-leitarvelar
+        label: "Myndir af verkum LagnaBirnis: baðherbergi, ofnar, blöndunartæki og…"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: text }
+          - { name: en, label: Enska, type: text }
+      - name: verkin-min
+        label: "Verkin mín"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: vel-unnin-verk-tala-sinu-mali
+        label: "Vel unnin verk / tala sínu máli."
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: text }
+          - { name: en, label: Enska, type: text }
+      - name: her-eru-nokkur-af-verkefnunum-sem-eg
+        label: "Hér eru nokkur af verkefnunum sem ég hef unnið. Smelltu á mynd til…"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: text }
+          - { name: en, label: Enska, type: text }
+      - name: sia-eftir-tegund-verks-aria
+        label: "Sía eftir tegund verks"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: allt
+        label: "Allt"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: engin-verk-i-thessum-flokki-enntha
+        label: "Engin verk í þessum flokki ennþá."
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+
+  - name: textar-sameiginlegt
+    label: "Texti – Sameiginlegt (haus, fótur, form)"
+    type: file
+    path: content/textar/sameiginlegt.json
+    fields:
+      - name: fara-beint-i-efni
+        label: "Fara beint í efni"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: lagnabirnir-forsida-aria
+        label: "LagnaBirnir, forsíða"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: lagnabirnir
+        label: "LagnaBirnir"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: beint-samband-vandad-verk
+        label: "Beint samband · Vandað verk"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: opna-valmynd
+        label: "Opna valmynd"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: thjonusta
+        label: "Þjónusta"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: verkin
+        label: "Verkin"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: um-mig
+        label: "Um mig"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: spurningar-og-svor
+        label: "Spurningar og svör"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: hafa-samband
+        label: "Hafa samband"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: velja-tungumal-aria
+        label: "Velja tungumál"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: pipulagnir-vidgerdir-vidhald
+        label: "Pípulagnir · Viðgerðir · Viðhald"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: leki-og-vidgerdir
+        label: "Leki og viðgerðir"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: blondunartaeki-og-salerni
+        label: "Blöndunartæki og salerni"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: ofnar-og-hitakerfi
+        label: "Ofnar og hitakerfi"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: eldhus-og-badherbergi
+        label: "Eldhús og baðherbergi"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: svona-gengur-thetta-fyrir-sig
+        label: "Svona gengur þetta fyrir sig"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: einfalt-fra-fyrsta-samtali
+        label: "Einfalt frá fyrsta samtali."
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: thu-hefur-samband
+        label: "Þú hefur samband"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: segdu-mer-fra-thvi-sem-tharf-ad-laga
+        label: "Segðu mér frá því sem þarf að laga eða því sem þú ert að skipuleggja."
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: text }
+          - { name: en, label: Enska, type: text }
+      - name: eg-fer-yfir-verkefnid
+        label: "Ég fer yfir verkefnið"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: vid-raedum-umfang-naestu-skref-og
+        label: "Við ræðum umfang, næstu skref og verð áður en verkið hefst."
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: eg-se-um-verkid
+        label: "Ég sé um verkið"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: eg-vinn-verkid-fer-yfir-nidurstoduna
+        label: "Ég vinn verkið, fer yfir niðurstöðuna með þér og geng snyrtilega frá."
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: text }
+          - { name: en, label: Enska, type: text }
+      - name: hofum-samband
+        label: "Höfum samband"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: hvad-get-eg-gert-fyrir-thig-2
+        label: "Hvað get ég / gert fyrir þig?"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: text }
+          - { name: en, label: Enska, type: text }
+      - name: segdu-mer-stuttlega-fra-verkinu-og
+        label: "Segðu mér stuttlega frá verkinu og ég hef samband við þig til að ræ…"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: text }
+          - { name: en, label: Enska, type: text }
+      - name: fyrirspurnin-fer-beint-til-min
+        label: "Fyrirspurnin fer beint til mín."
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: eda-hringdu
+        label: "Eða hringdu:"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: nafn
+        label: "Nafn"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: nafnid-thitt-placeholder
+        label: "Nafnið þitt"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: simi-valfrjalst
+        label: "Sími (valfrjálst)"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: simanumer-placeholder
+        label: "Símanúmer"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: netfang
+        label: "Netfang"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: netfangid-thitt-placeholder
+        label: "Netfangið þitt"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: hvad-tharf-ad-gera
+        label: "Hvað þarf að gera?"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: stutt-lysing-a-verkinu-placeholder
+        label: "Stutt lýsing á verkinu…"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: myndir-valfrjalst
+        label: "Myndir (valfrjálst)"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: eda-dragdu-hana-hingad
+        label: "eða dragðu hana hingað"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: baettu-vid-mynd
+        label: "Bættu við mynd"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: mynd-af-lekanum-eda-bunadinum
+        label: "Mynd af lekanum eða búnaðinum hjálpar mér að meta verkið. Allt að 5…"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: text }
+          - { name: en, label: Enska, type: text }
+      - name: valdar-myndir-aria
+        label: "Valdar myndir"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: senda-fyrirspurn
+        label: "Senda fyrirspurn"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: eg-nota-upplysingarnar-adeins-til-ad
+        label: "Ég nota upplýsingarnar aðeins til að svara fyrirspurninni þinni."
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: text }
+          - { name: en, label: Enska, type: text }
+      - name: fotur-aria
+        label: "Fótur"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: braudmolar-aria
+        label: "Brauðmolar"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: forsida
+        label: "Forsíða"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: hvers-konar-verk
+        label: "Hvers konar verk?"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: veldu-thjonustu-eda-annad
+        label: "Veldu þjónustu eða „Annað“"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: annad
+        label: "Annað"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }
+      - name: eda-sendu-post
+        label: "Eða sendu póst:"
+        type: object
+        fields:
+          - { name: is, label: Íslenska, type: string }
+          - { name: en, label: Enska, type: string }

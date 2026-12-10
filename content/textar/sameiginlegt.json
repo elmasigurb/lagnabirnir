@@ -1,0 +1,206 @@
+{
+  "fara-beint-i-efni": {
+    "is": "Fara beint í efni",
+    "en": "Skip to content"
+  },
+  "lagnabirnir-forsida-aria": {
+    "is": "LagnaBirnir, forsíða",
+    "en": "LagnaBirnir, home"
+  },
+  "lagnabirnir": {
+    "is": "LagnaBirnir",
+    "en": "LagnaBirnir"
+  },
+  "beint-samband-vandad-verk": {
+    "is": "Beint samband · Vandað verk",
+    "en": "Direct contact · Quality work"
+  },
+  "opna-valmynd": {
+    "is": "Opna valmynd",
+    "en": "Open menu"
+  },
+  "thjonusta": {
+    "is": "Þjónusta",
+    "en": "Services"
+  },
+  "verkin": {
+    "is": "Verkin",
+    "en": "Our work"
+  },
+  "um-mig": {
+    "is": "Um mig",
+    "en": "About me"
+  },
+  "spurningar-og-svor": {
+    "is": "Spurningar og svör",
+    "en": "FAQ"
+  },
+  "hafa-samband": {
+    "is": "Hafa samband",
+    "en": "Contact"
+  },
+  "velja-tungumal-aria": {
+    "is": "Velja tungumál",
+    "en": "Choose language"
+  },
+  "pipulagnir-vidgerdir-vidhald": {
+    "is": "Pípulagnir · Viðgerðir · Viðhald",
+    "en": "Plumbing · Repairs · Maintenance"
+  },
+  "leki-og-vidgerdir": {
+    "is": "Leki og viðgerðir",
+    "en": "Leaks and repairs"
+  },
+  "blondunartaeki-og-salerni": {
+    "is": "Blöndunartæki og salerni",
+    "en": "Taps and toilets"
+  },
+  "ofnar-og-hitakerfi": {
+    "is": "Ofnar og hitakerfi",
+    "en": "Radiators and heating"
+  },
+  "eldhus-og-badherbergi": {
+    "is": "Eldhús og baðherbergi",
+    "en": "Kitchens and bathrooms"
+  },
+  "svona-gengur-thetta-fyrir-sig": {
+    "is": "Svona gengur þetta fyrir sig",
+    "en": "How it works"
+  },
+  "einfalt-fra-fyrsta-samtali": {
+    "is": "Einfalt frá fyrsta samtali.",
+    "en": "Simple from the first conversation."
+  },
+  "thu-hefur-samband": {
+    "is": "Þú hefur samband",
+    "en": "You get in touch"
+  },
+  "segdu-mer-fra-thvi-sem-tharf-ad-laga": {
+    "is": "Segðu mér frá því sem þarf að laga eða því sem þú ert að skipuleggja.",
+    "en": "Tell me what needs fixing or what you're planning."
+  },
+  "eg-fer-yfir-verkefnid": {
+    "is": "Ég fer yfir verkefnið",
+    "en": "I review the job"
+  },
+  "vid-raedum-umfang-naestu-skref-og": {
+    "is": "Við ræðum umfang, næstu skref og verð áður en verkið hefst.",
+    "en": "We discuss scope, next steps and price before any work begins."
+  },
+  "eg-se-um-verkid": {
+    "is": "Ég sé um verkið",
+    "en": "I take care of it"
+  },
+  "eg-vinn-verkid-fer-yfir-nidurstoduna": {
+    "is": "Ég vinn verkið, fer yfir niðurstöðuna með þér og geng snyrtilega frá.",
+    "en": "I do the work, go over the result with you and leave everything tidy."
+  },
+  "hofum-samband": {
+    "is": "Höfum samband",
+    "en": "Let's talk"
+  },
+  "hvad-get-eg-gert-fyrir-thig-2": {
+    "is": "Hvað get ég\ngert fyrir þig?",
+    "en": "What can I\ndo for you?"
+  },
+  "segdu-mer-stuttlega-fra-verkinu-og": {
+    "is": "Segðu mér stuttlega frá verkinu og ég hef samband við þig til að ræða framhaldið.",
+    "en": "Tell me briefly about the job and I'll get back to you to discuss next steps."
+  },
+  "fyrirspurnin-fer-beint-til-min": {
+    "is": "Fyrirspurnin fer beint til mín.",
+    "en": "Your enquiry comes straight to me."
+  },
+  "eda-hringdu": {
+    "is": "Eða hringdu:",
+    "en": "Or call:"
+  },
+  "nafn": {
+    "is": "Nafn",
+    "en": "Name"
+  },
+  "nafnid-thitt-placeholder": {
+    "is": "Nafnið þitt",
+    "en": "Your name"
+  },
+  "simi-valfrjalst": {
+    "is": "Sími (valfrjálst)",
+    "en": "Phone (optional)"
+  },
+  "simanumer-placeholder": {
+    "is": "Símanúmer",
+    "en": "Phone number"
+  },
+  "netfang": {
+    "is": "Netfang",
+    "en": "Email"
+  },
+  "netfangid-thitt-placeholder": {
+    "is": "Netfangið þitt",
+    "en": "Your email"
+  },
+  "hvad-tharf-ad-gera": {
+    "is": "Hvað þarf að gera?",
+    "en": "What needs doing?"
+  },
+  "stutt-lysing-a-verkinu-placeholder": {
+    "is": "Stutt lýsing á verkinu…",
+    "en": "A short description of the job…"
+  },
+  "myndir-valfrjalst": {
+    "is": "Myndir (valfrjálst)",
+    "en": "Photos (optional)"
+  },
+  "eda-dragdu-hana-hingad": {
+    "is": "eða dragðu hana hingað",
+    "en": "or drag it here"
+  },
+  "baettu-vid-mynd": {
+    "is": "Bættu við mynd",
+    "en": "Add a photo"
+  },
+  "mynd-af-lekanum-eda-bunadinum": {
+    "is": "Mynd af lekanum eða búnaðinum hjálpar mér að meta verkið. Allt að 5 myndir, hámark 10 MB hver.",
+    "en": "A photo of the leak or fixture helps me assess the job. Up to 5 photos, max 10 MB each."
+  },
+  "valdar-myndir-aria": {
+    "is": "Valdar myndir",
+    "en": "Selected photos"
+  },
+  "senda-fyrirspurn": {
+    "is": "Senda fyrirspurn",
+    "en": "Send enquiry"
+  },
+  "eg-nota-upplysingarnar-adeins-til-ad": {
+    "is": "Ég nota upplýsingarnar aðeins til að svara fyrirspurninni þinni.",
+    "en": "I only use your details to reply to your enquiry."
+  },
+  "fotur-aria": {
+    "is": "Fótur",
+    "en": "Footer"
+  },
+  "braudmolar-aria": {
+    "is": "Brauðmolar",
+    "en": "Breadcrumbs"
+  },
+  "forsida": {
+    "is": "Forsíða",
+    "en": "Home"
+  },
+  "hvers-konar-verk": {
+    "is": "Hvers konar verk?",
+    "en": "What kind of job?"
+  },
+  "veldu-thjonustu-eda-annad": {
+    "is": "Veldu þjónustu eða „Annað“",
+    "en": "Choose a service or “Other”"
+  },
+  "annad": {
+    "is": "Annað",
+    "en": "Other"
+  },
+  "eda-sendu-post": {
+    "is": "Eða sendu póst:",
+    "en": "Or email:"
+  }
+}

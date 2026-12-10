@@ -1,0 +1,618 @@
+"use strict";
+// LagnaBirnir – virkni ofan á HTML/CSS grunninn.
+// TRANSLATIONS kemur úr src/translations.ts (hlaðið á undan þessari skrá).
+// Texti síðunnar, verkin og stillingar koma úr content/*.json (vefumsjón).
+// Þýtt með `npx tsc` yfir í dist/main.js.
+const $ = (selector, root = document) => root.querySelector(selector);
+const LANG_KEY = "lang";
+let currentLang = "is";
+const TEXT_FILES = ["sameiginlegt", "forsida", "thjonusta", "verk"];
+const CATEGORY_NAMES = {
+    leki: "Leki og viðgerðir",
+    blondunartaeki: "Blöndunartæki og salerni",
+    ofnar: "Ofnar og hitakerfi",
+    "eldhus-bad": "Eldhús og baðherbergi",
+};
+const texts = new Map();
+let works = null;
+let settings = {};
+/** Þýðir skilaboð úr TypeScript (sjá src/translations.ts). {breytur} eru fylltar inn. */
+function t(is, vars = {}) {
+    const base = currentLang === "en" ? TRANSLATIONS[is] ?? is : is;
+    return base.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? `{${k}}`));
+}
+/** Velur íslensku eða ensku; ef enskan er tóm er íslenskan notuð. */
+function pick(isText, enText) {
+    return currentLang === "en" && enText?.trim() ? enText : isText ?? "";
+}
+/** Myndaslóðir úr CMS byrja á "/" – gerum þær afstæðar svo þær virki líka í Live Server. */
+function assetPath(path) {
+    return path.replace(/^\/+/, "");
+}
+async function fetchJson(path) {
+    try {
+        const res = await fetch(path, { cache: "no-cache" });
+        if (!res.ok)
+            throw new Error(String(res.status));
+        return (await res.json());
+    }
+    catch (err) {
+        console.warn(`[LagnaBirnir] Gat ekki sótt ${path}:`, err);
+        return null;
+    }
+}
+async function loadContent() {
+    const [textGroups, workList, siteSettings] = await Promise.all([
+        Promise.all(TEXT_FILES.map((name) => fetchJson(`content/textar/${name}.json`))),
+        fetchJson("content/verk.json"),
+        fetchJson("content/stillingar.json"),
+    ]);
+    textGroups.forEach((group) => {
+        if (group)
+            Object.entries(group).forEach(([key, entry]) => texts.set(key, entry));
+    });
+    works = Array.isArray(workList) ? workList : null;
+    settings = siteSettings ?? {};
+}
+/** Setur texta inn í element; línubil í texta verða að <br>. */
+function setMultiline(el, value) {
+    const nodes = [];
+    value.split("\n").forEach((line, i) => {
+        if (i > 0)
+            nodes.push(document.createElement("br"));
+        nodes.push(document.createTextNode(line));
+    });
+    el.replaceChildren(...nodes);
+}
+function applyTexts() {
+    if (!texts.size)
+        return;
+    document.querySelectorAll("[data-t]").forEach((el) => {
+        const entry = texts.get(el.dataset.t ?? "");
+        if (!entry)
+            return;
+        const value = pick(entry.is, entry.en);
+        if (el.tagName === "TITLE")
+            document.title = value;
+        else
+            setMultiline(el, value);
+    });
+    ["placeholder", "aria-label", "alt", "content"].forEach((attr) => {
+        document.querySelectorAll(`[data-t-${attr}]`).forEach((el) => {
+            const entry = texts.get(el.getAttribute(`data-t-${attr}`) ?? "");
+            if (entry)
+                el.setAttribute(attr, pick(entry.is, entry.en));
+        });
+    });
+}
+function telHref(phone) {
+    const digits = phone.replace(/[^\d+]/g, "");
+    return `tel:${digits.startsWith("+") ? digits : digits.length === 7 ? `+354${digits}` : digits}`;
+}
+function applySettings() {
+    const phone = settings.simi?.trim();
+    if (phone) {
+        document.querySelectorAll("[data-phone]").forEach((el) => (el.textContent = phone));
+        document.querySelectorAll('a[href^="tel:"]').forEach((a) => {
+            a.href = telHref(phone);
+            if (a.hasAttribute("aria-label"))
+                a.setAttribute("aria-label", `${t("Hringja í síma")} ${phone}`);
+        });
+    }
+    const email = settings.netfang?.trim();
+    document.querySelectorAll("a[data-email]").forEach((a) => {
+        a.hidden = !email;
+        if (email) {
+            a.href = `mailto:${email}`;
+            a.textContent = email;
+        }
+    });
+    document.querySelectorAll("[data-email-row]").forEach((el) => (el.hidden = !email));
+    const portrait = settings.mynd_af_eiganda?.trim();
+    const slot = $("[data-portrait]");
+    if (portrait && slot) {
+        let img = slot.tagName === "IMG" ? slot : null;
+        if (!img) {
+            img = document.createElement("img");
+            img.setAttribute("data-portrait", "");
+            img.width = 480;
+            img.height = 600;
+            slot.replaceWith(img);
+        }
+        img.src = assetPath(portrait);
+        img.alt = t("Mynd af Birni");
+    }
+}
+function workFigure(item) {
+    const title = pick(item.titill_is, item.titill_en);
+    const desc = pick(item.lysing_is, item.lysing_en);
+    const src = assetPath(item.mynd);
+    const figure = document.createElement("figure");
+    figure.className = "work-item";
+    figure.dataset.category = item.flokkur;
+    const link = document.createElement("a");
+    link.className = "work-link";
+    link.href = src;
+    link.dataset.lightbox = "";
+    link.dataset.caption = desc ? `${title} – ${desc}` : title;
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = title;
+    img.loading = "lazy";
+    img.width = 800;
+    img.height = 600;
+    link.append(img);
+    const caption = document.createElement("figcaption");
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = t(CATEGORY_NAMES[item.flokkur] ?? item.flokkur);
+    const strong = document.createElement("strong");
+    strong.textContent = title;
+    caption.append(tag, strong);
+    if (desc) {
+        const span = document.createElement("span");
+        span.textContent = desc;
+        caption.append(span);
+    }
+    figure.append(link, caption);
+    return figure;
+}
+function renderGalleries() {
+    if (!works)
+        return; // engin gögn: fyrirframgerðu myndirnar í HTML standa
+    document.querySelectorAll("[data-gallery-list]").forEach((grid) => {
+        const list = grid.dataset.galleryList === "featured" ? works.filter((w) => w.a_forsidu).slice(0, 3) : works;
+        grid.replaceChildren(...list.filter((w) => w.mynd && w.titill_is).map(workFigure));
+    });
+    applyWorkFilter();
+}
+function setLanguage(lang, save = true) {
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    applyTexts();
+    applySettings();
+    renderGalleries();
+    document.querySelectorAll("[data-lang]").forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
+    });
+    if (save) {
+        try {
+            localStorage.setItem(LANG_KEY, lang);
+        }
+        catch {
+            /* einkavafri o.fl. */
+        }
+    }
+    document.documentElement.classList.remove("i18n-pending");
+}
+async function initContent() {
+    let initial = "is";
+    try {
+        const fromUrl = new URLSearchParams(location.search).get("lang");
+        const saved = fromUrl ?? localStorage.getItem(LANG_KEY);
+        if (saved === "en" || saved === "is")
+            initial = saved;
+    }
+    catch {
+        /* hunsa */
+    }
+    document.querySelectorAll("[data-lang]").forEach((btn) => {
+        btn.addEventListener("click", () => setLanguage(btn.dataset.lang === "en" ? "en" : "is"));
+    });
+    await loadContent();
+    setLanguage(initial, false);
+}
+// ---------- Valmynd í síma ----------
+function initNav() {
+    const toggle = $("[data-nav-toggle]");
+    const nav = $("[data-nav]");
+    if (!toggle || !nav)
+        return;
+    const setOpen = (open) => {
+        toggle.setAttribute("aria-expanded", String(open));
+        nav.classList.toggle("is-open", open);
+        const label = $(".sr-only", toggle);
+        if (label)
+            label.textContent = open ? t("Loka valmynd") : t("Opna valmynd");
+    };
+    toggle.addEventListener("click", () => {
+        setOpen(toggle.getAttribute("aria-expanded") !== "true");
+    });
+    // Loka þegar smellt er á tengil eða ýtt á Escape
+    nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setOpen(false)));
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape")
+            setOpen(false);
+    });
+}
+// ---------- Skuggi á haus þegar skrunað er ----------
+function initHeaderShadow() {
+    const header = $("[data-header]");
+    if (!header)
+        return;
+    const update = () => {
+        header.classList.toggle("is-scrolled", window.scrollY > 8);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+}
+// ---------- Þjónustutenglar fylla út formið ----------
+function initServiceLinks() {
+    const message = $("#message");
+    const select = $("#service");
+    document.querySelectorAll("[data-service]").forEach((link) => {
+        link.addEventListener("click", () => {
+            const service = link.dataset.service;
+            if (!service)
+                return;
+            if (select && Array.from(select.options).some((o) => o.value === service)) {
+                select.value = service;
+            }
+            else if (message && message.value.trim() === "") {
+                message.value = `${service}: `;
+            }
+            window.setTimeout(() => message?.focus({ preventScroll: true }), 500);
+        });
+    });
+}
+// ---------- Myndir í formi ----------
+const MAX_PHOTOS = 5;
+const MAX_PHOTO_BYTES = 10 * 1024 * 1024;
+function formatBytes(bytes) {
+    if (bytes < 1024 * 1024)
+        return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+    return `${(bytes / (1024 * 1024)).toFixed(1).replace(".", ",")} MB`;
+}
+function initPhotoUploader(form) {
+    const input = $("[data-photo-input]", form);
+    const dropzone = $("[data-dropzone]", form);
+    const list = $("[data-photo-list]", form);
+    if (!input || !dropzone || !list)
+        return null;
+    let files = [];
+    const previewUrls = new Map();
+    const setError = (msg) => {
+        showError(form, "photos", msg);
+    };
+    const render = () => {
+        list.replaceChildren(...files.map((file, index) => {
+            let url = previewUrls.get(file);
+            if (!url) {
+                url = URL.createObjectURL(file);
+                previewUrls.set(file, url);
+            }
+            const li = document.createElement("li");
+            li.className = "photo-item";
+            const img = document.createElement("img");
+            img.src = url;
+            img.alt = file.name;
+            const size = document.createElement("span");
+            size.className = "photo-size";
+            size.textContent = formatBytes(file.size);
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.className = "photo-remove";
+            remove.setAttribute("aria-label", t("Fjarlægja {name}", { name: file.name }));
+            remove.textContent = "×";
+            remove.addEventListener("click", () => removeAt(index));
+            li.append(img, size, remove);
+            return li;
+        }));
+    };
+    const removeAt = (index) => {
+        const [removed] = files.splice(index, 1);
+        const url = removed ? previewUrls.get(removed) : undefined;
+        if (url) {
+            URL.revokeObjectURL(url);
+            previewUrls.delete(removed);
+        }
+        setError(null);
+        render();
+    };
+    const addFiles = (incoming) => {
+        const rejected = [];
+        for (const file of Array.from(incoming)) {
+            if (!file.type.startsWith("image/")) {
+                rejected.push(t("{name} er ekki mynd.", { name: `„${file.name}“` }));
+            }
+            else if (file.size > MAX_PHOTO_BYTES) {
+                rejected.push(t("{name} er stærri en 10 MB.", { name: `„${file.name}“` }));
+            }
+            else if (files.length >= MAX_PHOTOS) {
+                rejected.push(t("Hámark {max} myndir.", { max: MAX_PHOTOS }));
+                break;
+            }
+            else if (!files.some((f) => f.name === file.name && f.size === file.size)) {
+                files.push(file);
+            }
+        }
+        setError(rejected.length ? rejected.join(" ") : null);
+        render();
+        input.value = ""; // svo hægt sé að velja sömu mynd aftur
+    };
+    input.addEventListener("change", () => {
+        if (input.files)
+            addFiles(input.files);
+    });
+    ["dragenter", "dragover"].forEach((type) => dropzone.addEventListener(type, (e) => {
+        e.preventDefault();
+        dropzone.classList.add("is-dragover");
+    }));
+    ["dragleave", "drop"].forEach((type) => dropzone.addEventListener(type, () => dropzone.classList.remove("is-dragover")));
+    dropzone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        if (e.dataTransfer?.files.length)
+            addFiles(e.dataTransfer.files);
+    });
+    return {
+        getFiles: () => [...files],
+        clear: () => {
+            previewUrls.forEach((url) => URL.revokeObjectURL(url));
+            previewUrls.clear();
+            files = [];
+            setError(null);
+            render();
+        },
+    };
+}
+// ---------- Samskiptaform ----------
+const validators = {
+    name: (v) => (v.trim().length < 2 ? t("Skrifaðu nafnið þitt.") : null),
+    phone: (v) => {
+        if (v.trim() === "")
+            return null; // valfrjálst
+        const digits = v.replace(/[\s\-+()]/g, "");
+        return /^\d{7,15}$/.test(digits) ? null : t("Símanúmerið lítur ekki rétt út.");
+    },
+    email: (v) => {
+        if (v.trim() === "")
+            return t("Skrifaðu netfangið þitt.");
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? null : t("Netfangið lítur ekki rétt út.");
+    },
+    message: (v) => (v.trim().length < 5 ? t("Segðu mér aðeins frá verkinu.") : null),
+};
+const FIELDS = Object.keys(validators);
+function getInput(form, name) {
+    return form.elements.namedItem(name);
+}
+function showError(form, name, error) {
+    var _a;
+    const input = form.elements.namedItem(name);
+    if (!input)
+        return;
+    const field = input.closest(".field");
+    const errorEl = $(`[data-error-for="${name}"]`, form);
+    field?.classList.toggle("has-error", Boolean(error));
+    input.setAttribute("aria-invalid", String(Boolean(error)));
+    if (errorEl) {
+        errorEl.id = `${name}-error`;
+        errorEl.textContent = error ?? "";
+        // Halda í aðrar lýsingar (t.d. leiðbeiningar við myndareit)
+        const base = ((_a = input.dataset).describedby ?? (_a.describedby = input.getAttribute("aria-describedby") ?? ""));
+        const ids = [base, error ? errorEl.id : ""].filter(Boolean).join(" ");
+        if (ids)
+            input.setAttribute("aria-describedby", ids);
+        else
+            input.removeAttribute("aria-describedby");
+    }
+}
+function validateField(form, name) {
+    const error = validators[name](getInput(form, name).value);
+    showError(form, name, error);
+    return error === null;
+}
+function readPayload(form, photos) {
+    const data = new FormData(form);
+    const get = (k) => String(data.get(k) ?? "").trim();
+    return {
+        name: get("name"),
+        phone: get("phone"),
+        email: get("email"),
+        service: get("service"),
+        message: get("message"),
+        photos,
+    };
+}
+/**
+ * Sendir fyrirspurnina. Hér þarf að tengja við raunverulega þjónustu,
+ * t.d. Formspree, Netlify Forms eða eigin bakenda. Settu slóðina í FORM_ENDPOINT.
+ */
+const FORM_ENDPOINT = ""; // t.d. "https://formspree.io/f/xxxxxxx"
+async function sendInquiry(payload) {
+    if (!FORM_ENDPOINT) {
+        // Prófunarhamur: engin slóð komin, svo við þykjumst senda.
+        console.info("[LagnaBirnir] Fyrirspurn (prófun):", payload);
+        await new Promise((resolve) => setTimeout(resolve, 600));
+        return;
+    }
+    const res = await fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload),
+    });
+    if (!res.ok)
+        throw new Error(`Villa ${res.status}`);
+}
+function initContactForm() {
+    const form = $("[data-contact-form]");
+    if (!form)
+        return;
+    const status = $("[data-form-status]", form);
+    const uploader = initPhotoUploader(form);
+    const button = $('button[type="submit"]', form);
+    const setStatus = (text, kind = "") => {
+        if (!status)
+            return;
+        status.textContent = text;
+        status.classList.toggle("is-success", kind === "success");
+        status.classList.toggle("is-error", kind === "error");
+    };
+    // Hreinsa villu um leið og notandinn lagar reitinn
+    FIELDS.forEach((name) => {
+        const input = getInput(form, name);
+        input.addEventListener("input", () => {
+            if (input.closest(".field")?.classList.contains("has-error"))
+                validateField(form, name);
+        });
+        input.addEventListener("blur", () => {
+            if (input.value.trim() !== "")
+                validateField(form, name);
+        });
+    });
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        setStatus("");
+        const results = FIELDS.map((name) => validateField(form, name));
+        if (results.includes(false)) {
+            const firstInvalid = FIELDS.find((_, i) => !results[i]);
+            if (firstInvalid)
+                getInput(form, firstInvalid).focus();
+            return;
+        }
+        if (button)
+            button.disabled = true;
+        try {
+            await sendInquiry(readPayload(form, uploader?.getFiles() ?? []));
+            form.reset();
+            uploader?.clear();
+            setStatus(t("Takk! Fyrirspurnin er komin til mín og ég hef samband fljótlega."), "success");
+        }
+        catch {
+            setStatus(t("Eitthvað fór úrskeiðis. Reyndu aftur eða hringdu beint."), "error");
+        }
+        finally {
+            if (button)
+                button.disabled = false;
+        }
+    });
+}
+// ---------- Verkin: sía ----------
+let currentFilter = "all";
+function applyWorkFilter() {
+    const group = $("[data-filters]");
+    if (!group)
+        return;
+    const items = Array.from(document.querySelectorAll("[data-gallery-list='all'] .work-item"));
+    let shown = 0;
+    items.forEach((item) => {
+        const match = currentFilter === "all" || item.dataset.category === currentFilter;
+        item.hidden = !match;
+        if (match)
+            shown++;
+    });
+    group.querySelectorAll("[data-filter]").forEach((b) => {
+        const active = b.dataset.filter === currentFilter;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", String(active));
+    });
+    const empty = $("[data-work-empty]");
+    if (empty)
+        empty.hidden = shown > 0;
+    const status = $("[data-filter-status]");
+    if (status)
+        status.textContent = t("{count} verk sýnd", { count: shown });
+}
+function initWorkFilters() {
+    const group = $("[data-filters]");
+    if (!group)
+        return;
+    group.querySelectorAll("[data-filter]").forEach((b) => b.addEventListener("click", () => {
+        currentFilter = b.dataset.filter ?? "all";
+        applyWorkFilter();
+    }));
+}
+// ---------- Verkin: ljósakassi ----------
+function initLightbox() {
+    const galleries = document.querySelectorAll("[data-gallery]");
+    if (!galleries.length)
+        return;
+    const dialog = document.createElement("dialog");
+    dialog.className = "lightbox";
+    dialog.setAttribute("aria-label", "Mynd af verki");
+    dialog.innerHTML = `
+    <div class="lightbox-inner">
+      <div class="lightbox-top">
+        <span data-lb-count></span>
+        <button type="button" class="lightbox-btn" data-lb-close aria-label="Loka">×</button>
+      </div>
+      <figure class="lightbox-figure">
+        <img alt="" data-lb-img />
+        <button type="button" class="lightbox-btn lightbox-prev" data-lb-prev aria-label="Fyrri mynd">‹</button>
+        <button type="button" class="lightbox-btn lightbox-next" data-lb-next aria-label="Næsta mynd">›</button>
+      </figure>
+      <p class="lightbox-caption" data-lb-caption></p>
+    </div>`;
+    document.body.append(dialog);
+    const img = $("[data-lb-img]", dialog);
+    const caption = $("[data-lb-caption]", dialog);
+    const count = $("[data-lb-count]", dialog);
+    let links = [];
+    let current = 0;
+    const show = (index) => {
+        current = (index + links.length) % links.length;
+        const link = links[current];
+        const thumb = link.querySelector("img");
+        img.src = link.href;
+        img.alt = thumb?.alt ?? "";
+        caption.textContent = link.dataset.caption ?? thumb?.alt ?? "";
+        count.textContent = `${current + 1} / ${links.length}`;
+    };
+    galleries.forEach((gallery) => {
+        gallery.addEventListener("click", (e) => {
+            const link = e.target.closest("a[data-lightbox]");
+            if (!link)
+                return;
+            e.preventDefault();
+            // Aðeins sýnilegar myndir úr sama safni (virðir síuna)
+            links = Array.from(gallery.querySelectorAll("a[data-lightbox]")).filter((a) => !a.closest(".work-item")?.hidden);
+            dialog.setAttribute("aria-label", t("Mynd af verki"));
+            $("[data-lb-close]", dialog)?.setAttribute("aria-label", t("Loka"));
+            $("[data-lb-prev]", dialog)?.setAttribute("aria-label", t("Fyrri mynd"));
+            $("[data-lb-next]", dialog)?.setAttribute("aria-label", t("Næsta mynd"));
+            show(links.indexOf(link));
+            dialog.showModal();
+        });
+    });
+    $("[data-lb-close]", dialog)?.addEventListener("click", () => dialog.close());
+    $("[data-lb-prev]", dialog)?.addEventListener("click", () => show(current - 1));
+    $("[data-lb-next]", dialog)?.addEventListener("click", () => show(current + 1));
+    dialog.addEventListener("click", (e) => {
+        // Smellt á bakgrunninn utan myndar lokar
+        if (e.target === dialog || e.target.classList.contains("lightbox-figure"))
+            dialog.close();
+    });
+    dialog.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft")
+            show(current - 1);
+        if (e.key === "ArrowRight")
+            show(current + 1);
+    });
+    // Strjúka í síma
+    let touchX = null;
+    dialog.addEventListener("touchstart", (e) => (touchX = e.touches[0].clientX), { passive: true });
+    dialog.addEventListener("touchend", (e) => {
+        if (touchX === null)
+            return;
+        const dx = e.changedTouches[0].clientX - touchX;
+        if (Math.abs(dx) > 50)
+            show(current + (dx < 0 ? 1 : -1));
+        touchX = null;
+    });
+}
+// ---------- Ártal í fæti ----------
+function initYear() {
+    const el = $("[data-year]");
+    if (el)
+        el.textContent = String(new Date().getFullYear());
+}
+document.addEventListener("DOMContentLoaded", () => {
+    initNav();
+    initHeaderShadow();
+    initServiceLinks();
+    initContactForm();
+    initWorkFilters();
+    initLightbox();
+    initYear();
+    void initContent(); // sækir texta, verk og stillingar úr content/
+});
+//# sourceMappingURL=main.js.map

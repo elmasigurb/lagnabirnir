@@ -1,0 +1,10 @@
+# Netlify: síðan er tilbúin eins og hún er (dist/ er þýtt og fylgir með), svo engin build-skipun.
+[build]
+  publish = "."
+  command = ""
+
+# Efnið úr vefumsjóninni á alltaf að vera nýjasta útgáfa
+[[headers]]
+  for = "/content/*"
+  [headers.values]
+    Cache-Control = "no-cache"
