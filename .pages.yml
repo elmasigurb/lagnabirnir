@@ -15,16 +15,20 @@ content:
       - name: mynd
         label: Mynd
         type: image
-        description: Verkið birtist bara á síðunni ef það er mynd og titill á íslensku.
+        description: Aðalmyndin. Hún birtist í myndasafninu. Verkið birtist bara á síðunni ef það er mynd og titill á íslensku.
+      - name: fleiri_myndir
+        label: Fleiri myndir (valfrjálst)
+        type: image
+        list: true
+        description: Fyrir stærri verk, t.d. fyrir og eftir. Myndirnar birtast á eftir aðalmyndinni þegar smellt er á verkið.
       - name: flokkur
-        label: Flokkur
-        type: select
-        options:
-          values:
-            - { value: leki, label: "Leki og viðgerðir" }
-            - { value: blondunartaeki, label: "Blöndunartæki og salerni" }
-            - { value: ofnar, label: "Ofnar og hitakerfi" }
-            - { value: eldhus-bad, label: "Eldhús og baðherbergi" }
+        label: Flokkur (íslenska)
+        type: string
+        description: "Skrifaðu heiti flokksins, t.d. Ofnar og hitakerfi. Notaðu nákvæmlega sama heiti á öll verk í sama flokki. Nýtt heiti verður sjálfkrafa að nýjum flokki (síu) á Verkin-síðunni, og flokkur hverfur þegar ekkert verk notar hann lengur."
+      - name: flokkur_en
+        label: Flokkur (enska)
+        type: string
+        description: Heiti flokksins á ensku, t.d. Radiators and heating. Nóg að fylla út á einu verki í hverjum flokki.
       - { name: titill_is, label: Titill (íslenska), type: string }
       - { name: titill_en, label: Titill (enska), type: string }
       - { name: lysing_is, label: Lýsing (íslenska), type: string }

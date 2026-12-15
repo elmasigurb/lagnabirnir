@@ -34,7 +34,9 @@ interface TextEntry {
 }
 interface WorkItem {
   mynd: string;
+  fleiri_myndir?: (string | { mynd?: string })[];
   flokkur: string;
+  flokkur_en?: string;
   titill_is: string;
   titill_en?: string;
   lysing_is?: string;
@@ -48,7 +50,8 @@ interface Settings {
 }
 
 const TEXT_FILES = ["sameiginlegt", "forsida", "thjonusta", "verk", "samband"];
-const CATEGORY_NAMES: Record<string, string> = {
+// Gömul flokkaauðkenni (áður en flokkar urðu að frjálsum texta í CMS) – svo eldri færslur virki áfram.
+const LEGACY_CATEGORIES: Record<string, string> = {
   leki: "Leki og viðgerðir",
   blondunartaeki: "Blöndunartæki og salerni",
   ofnar: "Ofnar og hitakerfi",
@@ -167,20 +170,41 @@ function applySettings(): void {
   }
 }
 
+/** Íslenska heiti flokksins; það er líka lykillinn sem sían notar. */
+function categoryKey(item: WorkItem): string {
+  const raw = (item.flokkur ?? "").trim();
+  return LEGACY_CATEGORIES[raw] ?? raw;
+}
+
+/** Heiti flokks á völdu tungumáli. Enska heitið má vera skráð á hvaða verki sem er í flokknum. */
+function categoryLabel(key: string): string {
+  if (currentLang !== "en") return key;
+  const en = works?.find((w) => categoryKey(w) === key && w.flokkur_en?.trim())?.flokkur_en?.trim();
+  return en ?? t(key);
+}
+
+/** Aðalmyndin fyrst, svo aukamyndirnar (tómar færslur úr CMS hunsaðar). */
+function workImages(item: WorkItem): string[] {
+  const extra = (item.fleiri_myndir ?? []).map((m) => (typeof m === "string" ? m : m?.mynd ?? ""));
+  return [item.mynd, ...extra].filter((m) => m && m.trim()).map(assetPath);
+}
+
 function workFigure(item: WorkItem): HTMLElement {
   const title = pick(item.titill_is, item.titill_en);
   const desc = pick(item.lysing_is, item.lysing_en);
-  const src = assetPath(item.mynd);
+  const images = workImages(item);
+  const src = images[0];
 
   const figure = document.createElement("figure");
   figure.className = "work-item";
-  figure.dataset.category = item.flokkur;
+  figure.dataset.category = categoryKey(item);
 
   const link = document.createElement("a");
   link.className = "work-link";
   link.href = src;
   link.dataset.lightbox = "";
   link.dataset.caption = desc ? `${title} – ${desc}` : title;
+  if (images.length > 1) link.dataset.images = JSON.stringify(images);
 
   const img = document.createElement("img");
   img.src = src;
@@ -189,11 +213,19 @@ function workFigure(item: WorkItem): HTMLElement {
   img.width = 800;
   img.height = 600;
   link.append(img);
+  if (images.length > 1) {
+    const badge = document.createElement("span");
+    badge.className = "work-count";
+    badge.textContent = t("{count} myndir", { count: images.length });
+    link.append(badge);
+  }
 
   const caption = document.createElement("figcaption");
   const tag = document.createElement("span");
   tag.className = "tag";
-  tag.textContent = t(CATEGORY_NAMES[item.flokkur] ?? item.flokkur);
+  const key = categoryKey(item);
+  tag.textContent = categoryLabel(key);
+  tag.hidden = !key;
   const strong = document.createElement("strong");
   strong.textContent = title;
   caption.append(tag, strong);
@@ -214,6 +246,7 @@ function renderGalleries(): void {
       grid.dataset.galleryList === "featured" ? works!.filter((w) => w.a_forsidu).slice(0, 3) : works!;
     grid.replaceChildren(...list.filter((w) => w.mynd && w.titill_is).map(workFigure));
   });
+  buildWorkFilters();
   applyWorkFilter();
 }
 
@@ -645,15 +678,39 @@ function applyWorkFilter(): void {
   if (status) status.textContent = t("{count} verk sýnd", { count: shown });
 }
 
+/** Býr til síuhnappana út frá flokkunum sem verkin í CMS nota, í þeirri röð sem þeir koma fyrst fyrir. */
+function buildWorkFilters(): void {
+  const group = $<HTMLElement>("[data-filters]");
+  if (!group || !works) return;
+  const keys: string[] = [];
+  works
+    .filter((w) => w.mynd && w.titill_is)
+    .forEach((w) => {
+      const key = categoryKey(w);
+      if (key && !keys.includes(key)) keys.push(key);
+    });
+  group.querySelectorAll("[data-filter]:not([data-filter='all'])").forEach((b) => b.remove());
+  keys.forEach((key) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "filter-btn";
+    b.dataset.filter = key;
+    b.setAttribute("aria-pressed", "false");
+    b.textContent = categoryLabel(key);
+    group.append(b);
+  });
+  if (currentFilter !== "all" && !keys.includes(currentFilter)) currentFilter = "all";
+}
+
 function initWorkFilters(): void {
   const group = $<HTMLElement>("[data-filters]");
   if (!group) return;
-  group.querySelectorAll<HTMLButtonElement>("[data-filter]").forEach((b) =>
-    b.addEventListener("click", () => {
-      currentFilter = b.dataset.filter ?? "all";
-      applyWorkFilter();
-    })
-  );
+  group.addEventListener("click", (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-filter]");
+    if (!b) return;
+    currentFilter = b.dataset.filter ?? "all";
+    applyWorkFilter();
+  });
 }
 
 // ---------- Verkin: ljósakassi ----------
@@ -683,17 +740,37 @@ function initLightbox(): void {
   const caption = $<HTMLElement>("[data-lb-caption]", dialog)!;
   const count = $<HTMLElement>("[data-lb-count]", dialog)!;
 
-  let links: HTMLAnchorElement[] = [];
+  // Hver mynd í ljósakassanum; verk með fleiri myndum fá eina færslu á mynd.
+  interface Slide {
+    src: string;
+    alt: string;
+    caption: string;
+    part: number; // númer myndar innan verksins
+    parts: number; // fjöldi mynda í verkinu
+    link: HTMLAnchorElement;
+  }
+  let slides: Slide[] = [];
   let current = 0;
 
+  const slidesFor = (link: HTMLAnchorElement): Slide[] => {
+    const alt = link.querySelector("img")?.alt ?? "";
+    const caption = link.dataset.caption ?? alt;
+    let srcs: string[] = [link.getAttribute("href") ?? ""];
+    try {
+      if (link.dataset.images) srcs = JSON.parse(link.dataset.images) as string[];
+    } catch {
+      /* sjálfgefið: ein mynd */
+    }
+    return srcs.map((src, i) => ({ src, alt, caption, part: i + 1, parts: srcs.length, link }));
+  };
+
   const show = (index: number): void => {
-    current = (index + links.length) % links.length;
-    const link = links[current];
-    const thumb = link.querySelector("img");
-    img.src = link.href;
-    img.alt = thumb?.alt ?? "";
-    caption.textContent = link.dataset.caption ?? thumb?.alt ?? "";
-    count.textContent = `${current + 1} / ${links.length}`;
+    current = (index + slides.length) % slides.length;
+    const s = slides[current];
+    img.src = s.src;
+    img.alt = s.alt;
+    caption.textContent = s.parts > 1 ? `${s.caption} (${s.part}/${s.parts})` : s.caption;
+    count.textContent = `${current + 1} / ${slides.length}`;
   };
 
   galleries.forEach((gallery) => {
@@ -702,14 +779,15 @@ function initLightbox(): void {
       if (!link) return;
       e.preventDefault();
       // Aðeins sýnilegar myndir úr sama safni (virðir síuna)
-      links = Array.from(gallery.querySelectorAll<HTMLAnchorElement>("a[data-lightbox]")).filter(
+      const links = Array.from(gallery.querySelectorAll<HTMLAnchorElement>("a[data-lightbox]")).filter(
         (a) => !a.closest<HTMLElement>(".work-item")?.hidden
       );
+      slides = links.flatMap(slidesFor);
       dialog.setAttribute("aria-label", t("Mynd af verki"));
       $("[data-lb-close]", dialog)?.setAttribute("aria-label", t("Loka"));
       $("[data-lb-prev]", dialog)?.setAttribute("aria-label", t("Fyrri mynd"));
       $("[data-lb-next]", dialog)?.setAttribute("aria-label", t("Næsta mynd"));
-      show(links.indexOf(link));
+      show(Math.max(0, slides.findIndex((s) => s.link === link)));
       dialog.showModal();
     });
   });

@@ -1,7 +1,8 @@
 [
   {
     "mynd": "/img/verk/IMG_2228.png",
-    "flokkur": "eldhus-bad",
+    "flokkur": "Eldhús og baðherbergi",
+    "flokkur_en": "Kitchens and bathrooms",
     "titill_is": "Nýtt baðherbergi",
     "titill_en": "New bathroom",
     "lysing_is": "Endurnýjun lagna og uppsetning búnaðar",
@@ -10,7 +11,8 @@
   },
   {
     "mynd": "/img/verk/verk-02.svg",
-    "flokkur": "ofnar",
+    "flokkur": "Ofnar og hitakerfi",
+    "flokkur_en": "Radiators and heating",
     "titill_is": "Ofnaskipti í stofu",
     "titill_en": "Living room radiators replaced",
     "lysing_is": "Nýir ofnar og ofnalokar",
@@ -19,7 +21,8 @@
   },
   {
     "mynd": "/img/verk/verk-03.svg",
-    "flokkur": "blondunartaeki",
+    "flokkur": "Blöndunartæki og salerni",
+    "flokkur_en": "Taps and toilets",
     "titill_is": "Blöndunartæki í eldhúsi",
     "titill_en": "Kitchen tap",
     "lysing_is": "Skipt um tæki og tengingar",
@@ -28,7 +31,8 @@
   },
   {
     "mynd": "/img/verk/verk-04.svg",
-    "flokkur": "leki",
+    "flokkur": "Leki og viðgerðir",
+    "flokkur_en": "Leaks and repairs",
     "titill_is": "Leki undir vaski",
     "titill_en": "Leak under a sink",
     "lysing_is": "Greining og viðgerð á tengingu",
@@ -37,7 +41,8 @@
   },
   {
     "mynd": "/img/verk/verk-05.svg",
-    "flokkur": "eldhus-bad",
+    "flokkur": "Eldhús og baðherbergi",
+    "flokkur_en": "Kitchens and bathrooms",
     "titill_is": "Sturta með innfelldum tækjum",
     "titill_en": "Shower with built-in fittings",
     "lysing_is": "Lagnavinna við endurbætur",
@@ -46,7 +51,8 @@
   },
   {
     "mynd": "/img/verk/verk-06.svg",
-    "flokkur": "ofnar",
+    "flokkur": "Ofnar og hitakerfi",
+    "flokkur_en": "Radiators and heating",
     "titill_is": "Hitakerfi yfirfarið",
     "titill_en": "Heating system serviced",
     "lysing_is": "Viðhald og stilling",
@@ -55,7 +61,8 @@
   },
   {
     "mynd": "/img/verk/IMG_6998.jpeg",
-    "flokkur": "ofnar",
+    "flokkur": "Ofnar og hitakerfi",
+    "flokkur_en": "Radiators and heating",
     "titill_is": "Ofnaskipti í stofu",
     "a_forsidu": true
   }

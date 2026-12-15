@@ -30,6 +30,7 @@ const TRANSLATIONS = {
     // Verkin
     "{count} verk sýnd": "{count} jobs shown",
     "Mynd af verki": "Photo of a job",
+    "{count} myndir": "{count} photos",
     "Loka": "Close",
     "Fyrri mynd": "Previous photo",
     "Næsta mynd": "Next photo",
