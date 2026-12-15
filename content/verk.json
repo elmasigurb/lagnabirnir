@@ -18,7 +18,7 @@
     "a_forsidu": true
   },
   {
-    "mynd": "/img/verk/IMG_8852.jpeg",
+    "mynd": "/img/verk/IMG_7399.jpeg",
     "flokkur": "blondunartaeki",
     "titill_is": "Blöndunartæki í eldhúsi",
     "titill_en": "Kitchen tap",
@@ -36,7 +36,7 @@
     "a_forsidu": true
   },
   {
-    "mynd": "/img/verk/verk-05.svg",
+    "mynd": "/img/verk/IMG_7757.jpeg",
     "flokkur": "eldhus-bad",
     "titill_is": "Sturta með innfelldum tækjum",
     "titill_en": "Shower with built-in fittings",
@@ -46,6 +46,7 @@
   },
   {
     "mynd": "/img/verk/verk-06.svg",
+    "flokkur": "ofnar",
     "titill_is": "Hitakerfi yfirfarið",
     "titill_en": "Heating system serviced",
     "lysing_is": "Viðhald og stilling",
