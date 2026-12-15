@@ -1,6 +1,6 @@
 [
   {
-    "mynd": "/img/verk/IMG_2228.png",
+    "mynd": "/img/verk/IMG_7337.jpeg",
     "flokkur": "Eldhús og baðherbergi",
     "flokkur_en": "Kitchens and bathrooms",
     "titill_is": "Nýtt baðherbergi",
@@ -10,7 +10,7 @@
     "a_forsidu": true
   },
   {
-    "mynd": "/img/verk/verk-02.svg",
+    "mynd": "/img/verk/IMG_9734.jpeg",
     "flokkur": "Ofnar og hitakerfi",
     "flokkur_en": "Radiators and heating",
     "titill_is": "Ofnaskipti í stofu",
@@ -20,7 +20,7 @@
     "a_forsidu": true
   },
   {
-    "mynd": "/img/verk/verk-03.svg",
+    "mynd": "/img/verk/IMG_7399.jpeg",
     "flokkur": "Blöndunartæki og salerni",
     "flokkur_en": "Taps and toilets",
     "titill_is": "Blöndunartæki í eldhúsi",
@@ -30,17 +30,17 @@
     "a_forsidu": true
   },
   {
-    "mynd": "/img/verk/verk-04.svg",
+    "mynd": "/img/verk/IMG_6998.jpeg",
     "flokkur": "Leki og viðgerðir",
     "flokkur_en": "Leaks and repairs",
     "titill_is": "Leki undir vaski",
     "titill_en": "Leak under a sink",
     "lysing_is": "Greining og viðgerð á tengingu",
     "lysing_en": "Connection traced and repaired",
-    "a_forsidu": false
+    "a_forsidu": true
   },
   {
-    "mynd": "/img/verk/verk-05.svg",
+    "mynd": "/img/verk/IMG_7757.jpeg",
     "flokkur": "Eldhús og baðherbergi",
     "flokkur_en": "Kitchens and bathrooms",
     "titill_is": "Sturta með innfelldum tækjum",
@@ -60,7 +60,6 @@
     "a_forsidu": false
   },
   {
-    "mynd": "/img/verk/IMG_6998.jpeg",
     "flokkur": "Ofnar og hitakerfi",
     "flokkur_en": "Radiators and heating",
     "titill_is": "Ofnaskipti í stofu",
