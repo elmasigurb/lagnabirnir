@@ -588,13 +588,15 @@ async function buildFormData(payload: ContactPayload): Promise<FormData> {
 async function sendInquiry(payload: ContactPayload): Promise<void> {
   const body = await buildFormData(payload);
   if (isLocalPreview()) {
-    console.info("[LagnaBirnir] Prófun á eigin tölvu – ekkert sent. Á lagnabirnir.is fer þetta til Netlify:",
+    console.info("[LagnaBirnir] Prófun á eigin tölvu – ekkert sent. Á lagnabirnir.is fer þetta á /api/fyrirspurn:",
       Object.fromEntries(Array.from(body.entries()).map(([k, v]) => [k, v instanceof File ? `${v.name} (${formatBytes(v.size)})` : v])));
     await new Promise((resolve) => setTimeout(resolve, 600));
     return;
   }
-  // Ekki setja Content-Type: vafrinn setur multipart/form-data sjálfur
-  const res = await fetch("/", { method: "POST", body });
+  // Cloudflare Pages Function (functions/api/fyrirspurn.js) sendir fyrirspurnina í pósti.
+  // Ekki setja Content-Type: vafrinn setur multipart/form-data sjálfur.
+  const res = await fetch("/api/fyrirspurn", { method: "POST", body });
+  if (res.status === 413) throw new Error("too-large");
   if (!res.ok) throw new Error(`Villa ${res.status}`);
 }
 

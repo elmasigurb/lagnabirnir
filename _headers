@@ -1,0 +1,3 @@
+# Cloudflare Pages: efnið úr vefumsjóninni á alltaf að vera nýjasta útgáfa
+/content/*
+  Cache-Control: no-cache
